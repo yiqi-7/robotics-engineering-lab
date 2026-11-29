@@ -1,0 +1,30 @@
+# CMake
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.sln
+*.vcxproj
+*.vcxproj.filters
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime output
+*.log
+*.bag
+*.db3
+*.pgm
+*.yaml
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

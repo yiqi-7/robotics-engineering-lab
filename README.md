@@ -1,0 +1,73 @@
+# Robotics Learning Lab：从 Fast DDS 到 SLAM 与机器人综合实践
+
+这是一个面向机器人软件开发的长期学习仓库，依据 `26机器人学习路线-.xlsx` 的第 16 阶段以后内容整理。学习重点按工程重要性分层：关键链路深入，常用算法掌握经典实现，暂时无项目价值的内容只了解边界。
+
+## 当前学习范围
+
+| 范围 | 档位 | 说明 |
+|---|---|---|
+| Fast DDS 基础与进阶 | A：必须深入 | 发布订阅、QoS、发现、序列化、共享内存边界和 ROS 2 中间件链路 |
+| ROS 2、仿真机器人、Nav2 | A：必须深入 | 可运行系统、TF2、Costmap、AMCL、行为树、规划控制插件和故障定位 |
+| SLAM | A：必须深入 | 里程计、ICP/PnP、数据关联、图优化/滤波、成熟系统运行与评价；SLAM 已按你的要求从选学升为必学重点 |
+| 规划与控制 | A/B：重点分层 | A*、Dijkstra、PID 深入；DWA/RRT* 和 LQR/MPC 各二选一深入，其余经典够用 |
+| MoveIt 2 | C：选学 | 机械臂方向需要时再学习，不阻塞主线 |
+| 百度 Apollo | 暂不安排 | 当前学习目标不需要，后续岗位或项目明确要求时再开专题 |
+| Autoware | 暂不安排 | 当前学习目标不需要，后续岗位或项目明确要求时再开专题 |
+
+## 工程化学习原则
+
+1. 每个 A 档主题都留下可运行、可测试、可复现的代码或实验。
+2. 每个知识点先放回系统中：明确输入、状态、输出、依赖、故障信号和指标。
+3. 必须深入的内容做最小实现和边界测试；经典够用的内容以运行示例、配置理解和方案比较为主。
+4. 每周只保留一个主交付物。时间不足时压缩扩展阅读，不跳过主线验收。
+5. 每次学习记录学到了什么、验证了什么、出了什么问题、下一步如何推进。
+
+## 目录
+
+- [`docs/ROADMAP.md`](docs/ROADMAP.md)：A/B/C 分层路线、阶段目标和验收标准
+- [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点
+- [`docs/SETUP.md`](docs/SETUP.md)：环境、构建和实验运行方式
+- [`docs/stages/01-fastdds.md`](docs/stages/01-fastdds.md)：第一阶段 Fast DDS 深入学习与验收
+- [`docs/LEARNING_METHOD.md`](docs/LEARNING_METHOD.md)：工程师视角、深度分层、复盘和 GitHub 规范
+- [`docs/OPTIONAL_TRACKS.md`](docs/OPTIONAL_TRACKS.md)：MoveIt 2、Apollo、Autoware 的分流规则
+- [`notes/DAILY_LOG_TEMPLATE.md`](notes/DAILY_LOG_TEMPLATE.md)：每日学习记录模板
+- [`notes/WEEKLY_REVIEW_TEMPLATE.md`](notes/WEEKLY_REVIEW_TEMPLATE.md)：周复盘模板
+- [`logs/learning-log.md`](logs/learning-log.md)：按日期追加学习记录
+- [`projects/capstone/README.md`](projects/capstone/README.md)：主线综合项目说明
+
+## 快速开始
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+.\build\Release\fastdds_pubsub_demo.exe
+```
+
+如果使用 Linux：
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j
+./build/fastdds_pubsub_demo
+```
+
+当前仓库中的 `fastdds_pubsub_demo` 是不依赖 Fast DDS SDK 的消息模型练习，用于先掌握发布订阅、序列号、丢包与 QoS 思维。安装 Fast DDS 后，再按 `docs/SETUP.md` 和对应阶段文档替换为真实 DDS 实验。
+
+## GitHub 建议
+
+```bash
+git init
+git add .
+git commit -m "chore: initialize robotics learning lab"
+git branch -M main
+git remote add origin <你的仓库地址>
+git push -u origin main
+```
+
+建议每周一个学习记录，每阶段一个 Issue 和 PR。提交示例：
+
+```text
+feat(fastdds): add reliable qos comparison
+lab(slam): implement point to point icp baseline
+docs(weekly): record week 03 review
+```
