@@ -24,11 +24,14 @@
 
 ## 目录
 
+- [`docs/TUTORIAL_INDEX.md`](docs/TUTORIAL_INDEX.md)：教程总入口，按 Fast DDS → ROS 2 → Nav2 → SLAM 顺序阅读
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)：A/B/C 分层路线、阶段目标和验收标准
 - [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点
 - [`docs/SETUP.md`](docs/SETUP.md)：环境、构建和实验运行方式
 - [`docs/stages/01-fastdds.md`](docs/stages/01-fastdds.md)：第一阶段 Fast DDS 深入学习与验收
 - [`docs/LEARNING_METHOD.md`](docs/LEARNING_METHOD.md)：工程师视角、深度分层、复盘和 GitHub 规范
+- [`docs/GLOSSARY.md`](docs/GLOSSARY.md)：核心术语速查
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)：跨模块排障手册
 - [`docs/OPTIONAL_TRACKS.md`](docs/OPTIONAL_TRACKS.md)：MoveIt 2、Apollo、Autoware 的分流规则
 - [`notes/DAILY_LOG_TEMPLATE.md`](notes/DAILY_LOG_TEMPLATE.md)：每日学习记录模板
 - [`notes/WEEKLY_REVIEW_TEMPLATE.md`](notes/WEEKLY_REVIEW_TEMPLATE.md)：周复盘模板
