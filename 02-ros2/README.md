@@ -2,6 +2,10 @@
 
 本阶段只补足 Nav2 和 SLAM 所需的 ROS 2 工程能力：rclcpp、话题/服务/动作、参数、launch、colcon、rosbag2、TF2、时间戳和 QoS。
 
+## 工程骨架
+
+已创建 `robot_intro_pkg` ROS 2 包骨架，包含 Topic 示例源文件、参数模板和 launch 模板。源文件故意保留 TODO，需要在 Ubuntu 22.04 + ROS 2 Humble 环境完成并实现 R1~R7 练习。
+
 ## 工程验收
 
 - [ ] 能创建并构建一个 ROS 2 C++ 包

@@ -25,6 +25,7 @@
 ## 目录
 
 - [`docs/TUTORIAL_INDEX.md`](docs/TUTORIAL_INDEX.md)：教程总入口，按 Fast DDS → ROS 2 → Nav2 → SLAM 顺序阅读
+- [`docs/EXERCISES.md`](docs/EXERCISES.md)：按阶段整理的练习与实验索引
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)：A/B/C 分层路线、阶段目标和验收标准
 - [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点
 - [`docs/SETUP.md`](docs/SETUP.md)：环境、构建和实验运行方式
