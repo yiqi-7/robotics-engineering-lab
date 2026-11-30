@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(robotics_learning_lab LANGUAGES CXX)
+project(robotics_engineering_lab LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

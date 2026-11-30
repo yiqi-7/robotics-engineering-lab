@@ -183,3 +183,20 @@ ros2 launch moveit_config_demo demo.launch.py
 **C 知道边界**：运动规划算法源码、动力学约束规划、力控与柔顺控制。
 
 百度 Apollo 与 Autoware 不安排学习；如果后续岗位明确要求，再单独开专题。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 用一个机械臂说明 URDF、SRDF、Planning Scene、MoveGroup 和控制器各自负责什么；
+2. 分别制造自碰撞、目标不可达、场景不同步和控制器未启动，区分规划失败与执行失败；
+3. 比较关节空间和笛卡尔空间规划的成功率、耗时、轨迹形状和碰撞余量；
+4. 若没有机械臂项目，只需完成概念边界和官方示例，不把本阶段扩成主线算法源码学习。
+
+权威参考：
+
+- 选读官方：[MoveIt 2 Humble Documentation](https://moveit.picknik.ai/humble/index.html)；
+- 选读基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+该阶段保持 C/选学：有明确机械臂项目时再把这些自检项提升为 A 档验收。

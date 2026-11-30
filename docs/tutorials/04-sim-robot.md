@@ -224,3 +224,21 @@ ros2 bag record /scan /odom /tf /tf_static /clock -o sim_baseline
 **C 知道边界**：物理引擎求解器细节、复杂接触模型、真实感渲染。
 
 有了可信的仿真对象，下一章让它在已知地图里导航。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 从左右轮速度和轮距推导 `v=(v_r+v_l)/2`、`ω=(v_r-v_l)/b`，再说明轮径不一致时里程计如何产生系统误差；
+2. 分别破坏 URDF 的 visual、collision、inertial，预测 RViz、碰撞和物理仿真的不同表现；
+3. 让 `/clock` 与 `use_sim_time` 不一致，沿 `sensor→base_link→odom` 观察时间戳如何导致 TF 失败；
+4. 比较无噪声和带噪声里程计在相同路径上的漂移，把误差拆成模型误差、测量噪声和时间误差。
+
+权威参考：
+
+- 必读：[ROS 2 URDF tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/URDF/URDF-Main.html)；
+- 必读：[ROS 2 Gazebo simulation tutorial](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Gazebo/Simulation-Gazebo.html)；
+- 经典基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)；需要移动机器人系统背景时阅读 *Introduction to Autonomous Mobile Robots*（Siegwart、Nourbakhsh、Scaramuzza）；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括运动学推导、1m/90°标定数据、一个时间故障和一份带元数据的 bag。

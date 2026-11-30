@@ -337,3 +337,23 @@ ros2 launch cartographer_ros offline_backpack_2d.launch.py
 - [ ] 另外两个系统各有一页笔记。
 
 系统能跑了，阶段 08 进入规划算法。
+
+## 17. 深度自检与权威参考
+
+深度自检：
+
+1. 对二维位姿图写出一个边 `e_ij` 对 `x_i`、`x_j` 的雅可比，说明李群扰动约定改变时哪些符号会变；
+2. 解释信息矩阵为何表示“可信度”，并说明把所有边设成单位阵会怎样改变优化结果；
+3. 比较 EKF、全局位姿图和滑窗优化的状态规模、回环能力、实时性和线性化边界；
+4. 在同一张图中加入错误回环，比较无鲁棒核、Huber 和 Cauchy 的残差、轨迹偏差与收敛情况；
+5. 让后端优化线程变慢，验证有界队列、前端继续运行和地图平滑过渡是否真的生效。
+
+权威参考：
+
+- 必读：[GTSAM Documentation and Tutorials](https://gtsam.org/)：因子图、位姿图、平滑、IMU 预积分和增量优化；
+- 必读：[Ceres Solver documentation](https://ceres-solver.readthedocs.io/en/latest/)：非线性最小二乘、Loss function 和参数化；
+- 必读经典：*State Estimation for Robotics*（Timothy D. Barfoot, Cambridge University Press）；
+- 必读论文：[LIO-SAM](https://arxiv.org/abs/2007.00258)：预积分、去畸变、滑窗边际化和回环因子；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括残差/雅可比推导、一次错误回环对比、ATE/RPE 结果和一份线程或资源故障复盘。

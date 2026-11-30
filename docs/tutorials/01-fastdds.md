@@ -226,3 +226,20 @@ Type 名：
 **C 知道边界**：RTPS 报文格式、发现协议的字段级实现、传输插件内部线程模型。遇到性能瓶颈再回来看。
 
 下一章进入 QoS 细节、传输优化和性能边界——那是“能跑”到“能扛”的分界。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 不查资料说明 DataReader 请求 `RELIABLE`、DataWriter 只提供 `BEST_EFFORT` 时为什么不能匹配，并用端点 QoS 证据验证；
+2. 从 `write()` 到 `on_data_available()` 画出每个可能丢样本的边界，区分“未匹配”和“匹配后丢失”；
+3. 用 `depth ≥ 发布频率 × 最长卡顿时间` 计算一个具体配置，再说明 `max_samples` 为什么仍可能让它丢失；
+4. 故意让 Type 字段顺序变化，证明“能匹配”不等于“数据语义正确”。
+
+权威参考：
+
+- 必读：[Fast DDS Documentation](https://fast-dds.docs.eprosima.com/en/latest/)：对照 DDS 层、发现、QoS 和传输实现；
+- 必读：[OMG DDS 1.4 Specification](https://www.omg.org/spec/DDS/1.4/)：核对 QoS 请求/提供兼容性和实体语义；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括：一张链路图、四种故障记录、一次缓存计算和一组匹配/延迟指标。

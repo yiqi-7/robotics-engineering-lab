@@ -238,3 +238,20 @@ projects/capstone/
 **C 知道边界**：真机迁移、多机器人、复杂动态环境。
 
 主线到这里结束。工程实践附录提供通用的测试、日志、Git 和源码阅读规范，可在整个学习过程中随时查阅。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 让一台新环境只按照 README 完成冷启动，记录所有仍需手工猜测的步骤，并把它们转成脚本或文档；
+2. 对 3 轮、每轮 5 个目标点的结果计算成功率、平均耗时、误差和失败类型，不用单次演示代替结论；
+3. 注入一次错误初始位姿、幽灵障碍或重复 TF，完整记录“现象→证据→根因→修复→回归测试”；
+4. 检查代码、参数、启动文件、日志和结果是否能通过 commit、版本和校验和关联起来。
+
+权威参考：
+
+- 必读：[Nav2 Documentation](https://docs.nav2.org/)：部署、行为树和导航链路；
+- 必读：[ROS 2 large-project launch tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.html)；
+- 工程实践按本仓库 [`appendix-engineering-practice.md`](appendix-engineering-practice.md) 和 [`DEEP_READING.md`](../DEEP_READING.md) 执行。
+
+完成 A 档的证据应包括一个冷启动记录、三轮统计、一次完整失败复盘和可独立运行的 README。

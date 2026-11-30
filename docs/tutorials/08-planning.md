@@ -237,3 +237,21 @@ Dijkstra    15         ___          ___ms
 **C 知道边界**：混合 A*、状态格规划、轨迹优化（CHOMP/STOMP）。
 
 规划给出路径，控制负责跟踪。下一章处理这件事。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 证明在非负边代价下 Dijkstra 的出队节点代价不会再被更短路径更新；
+2. 说明 A* 的启发式为什么必须可采纳，八邻域中对角线代价和“禁止穿角”如何影响一致性；
+3. 让 `h=0`、曼哈顿距离和加权启发式分别运行，记录扩展节点、路径代价和耗时，解释最优性变化；
+4. 构造 U 形障碍说明 DWA 的局部极小，再用固定随机种子比较 RRT* 的成功率、耗时和路径长度。
+
+权威参考：
+
+- 必读：[Planning Algorithms](https://planning.cs.uiuc.edu/)（Steven M. LaValle）：图搜索、采样规划、完备性和最优性；
+- 必读基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)：构型空间和运动规划；
+- 工程对照：[Nav2 Documentation](https://docs.nav2.org/)：规划器插件、代价地图和控制链路；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括 A*/Dijkstra 的边界测试、启发式对比表，以及 DWA 或 RRT* 的固定输入实验。

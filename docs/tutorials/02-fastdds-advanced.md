@@ -197,3 +197,21 @@ BEST_EFFORT     ___ms     ___ms     ___      ___MB
 **C 知道边界**：RTPS 重传算法细节、共享内存的锁实现、发现协议的报文结构。
 
 到这里通信层结束。下一章进入 ROS 2——它在这套 DDS 之上加了一层约定，让这些能力可以被组织成系统。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 给出 100Hz 发布、订阅者最长卡顿 200ms 和消息大小的具体值，计算 history、`max_samples` 与内存上限；
+2. 在 1% 丢包下比较 RELIABLE 和 BEST_EFFORT 的 p50/p99、丢失数和内存峰值，解释结果而不是只报数字；
+3. 证明 `KEEP_ALL` 没有资源上限时会把“可靠”变成内存风险，并设计一个可接受的丢弃或阻塞策略；
+4. 让共享内存配置失效，使用日志或传输统计确认是否回退到 UDP，而不是凭速度猜测。
+
+权威参考：
+
+- 必读：[Fast DDS Documentation](https://fast-dds.docs.eprosima.com/en/latest/)：QoS、RTPS、Discovery、Transports 和 Data-sharing；
+- 必读：[ROS 2 DDS tuning](https://docs.ros.org/en/humble/How-To-Guides/DDS-tuning.html)：把 DDS 参数放回 ROS 2/RMW 链路；
+- 规范边界：[OMG Specifications](https://www.omg.org/spec/)：需要研究 RTPS 报文时从标准入口确认版本；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括一份延迟/丢包/内存基线报告和一次共享内存失效复盘。

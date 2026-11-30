@@ -212,3 +212,21 @@ navigation launch
 **C 知道边界**：多机器人共享地图、动态障碍语义、分布式定位。
 
 这一章是技术集成的终点。下一章把它变成可交付的作品：文档、测试、指标、复现。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 画出建图、保存地图、AMCL 定位和 Nav2 导航四种模式的 TF 发布者矩阵，证明每种模式只有一个 `map→odom` 发布者；
+2. 分别改变地图原点、分辨率、初始位姿和 `/clock`，判断故障属于地图、定位、时间还是 TF；
+3. 按“时间→TF→地图→定位→Costmap→路径→速度→底盘”的顺序完成一条失败归因链，并为每步留下命令证据；
+4. 用 5 个目标点、至少 3 轮重复记录成功率、耗时、路径长度、重规划次数和失败原因。
+
+权威参考：
+
+- 必读：[Nav2 Documentation](https://docs.nav2.org/)：建图、定位、Lifecycle、Planner、Controller 和 Behavior Tree；
+- 必读：[ROS 2 large-project launch tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.html)；
+- 复现工具：[rosbag2 QoS override](https://docs.ros.org/en/humble/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html)；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括模式切换图、四种集成故障记录和一份多轮导航统计。

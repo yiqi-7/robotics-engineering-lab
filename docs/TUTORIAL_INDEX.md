@@ -2,9 +2,9 @@
 
 这份仓库的主线按 `docs/ROADMAP.md` 的 12 个阶段组织：**一阶段一教程**。每章都遵循同一工程化骨架：
 
-`读完能做到什么 → 工程问题 → 系统位置 → 核心机制 → 参数与取舍 → 最小实验 → 故障诊断 → 指标与验收 → 深度边界`
+`读完能做到什么 → 工程问题 → 系统位置 → 核心机制 → 参数与取舍 → 最小实验 → 故障诊断 → 指标与验收 → 深度边界 → 深度自检与权威参考`
 
-写作模板见 [`TUTORIAL_TEMPLATE.md`](TUTORIAL_TEMPLATE.md)。练习清单见 [`EXERCISES.md`](EXERCISES.md)，失败案例见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
+写作模板见 [`TUTORIAL_TEMPLATE.md`](TUTORIAL_TEMPLATE.md)。按阶段整理的官方教程、经典书籍、论文和深度任务见 [`DEEP_READING.md`](DEEP_READING.md)。练习清单见 [`EXERCISES.md`](EXERCISES.md)，失败案例见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
 
 ## 主线教程
 

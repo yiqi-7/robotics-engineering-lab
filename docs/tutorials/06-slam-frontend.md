@@ -208,3 +208,21 @@ map → odom → base_link → sensor
 **C 知道边界**：描述子设计、深度学习特征、多传感器紧耦合前端。
 
 前端给出相对约束，后端负责让全局一致。下一章处理这件事。
+
+## 9. 深度自检与权威参考
+
+深度自检：
+
+1. 推导 ICP 去质心后的 SVD 解，说明 `det(R)<0` 时如何处理反射矩阵；
+2. 构造 PnP 的共面或共线点集，解释为什么最少点数满足仍可能几何退化；
+3. 用初值偏差、内点比例、残差和协方差设计一次位姿“接受/拒绝”规则；
+4. 让两帧时间戳错开、外参平移 10cm 或只保留一面墙，分别判断是同步、标定还是可观性问题。
+
+权威参考：
+
+- 必读：[GTSAM Tutorials](https://gtsam.org/tutorials/)：观测如何成为因子、初值和协方差如何进入估计；
+- 必读：[Computer Vision: Algorithms and Applications](https://szeliski.org/Book/)（Richard Szeliski）：特征匹配、PnP、多视图几何和鲁棒估计；
+- 经典基础：*Probabilistic Robotics*（Thrun、Burgard、Fox），重点是观测模型、里程计模型和数据关联；
+- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+
+完成 A 档的证据应包括 ICP 推导、二维四组实验、一次 PnP 拒绝案例和一份前端质量指标表。
