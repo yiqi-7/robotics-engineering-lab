@@ -31,6 +31,7 @@
 - [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点
 - [`docs/SETUP.md`](docs/SETUP.md)：环境、构建和实验运行方式
 - [`docs/LEARNING_METHOD.md`](docs/LEARNING_METHOD.md)：工程师视角、深度分层、复盘和 GitHub 规范
+- [`docs/GITHUB_PUSH.md`](docs/GITHUB_PUSH.md)：本仓库的 GitHub 地址、日常推送步骤和 Token 注意事项
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md)：核心术语速查
 - [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)：跨模块排障手册
 - [`docs/OPTIONAL_TRACKS.md`](docs/OPTIONAL_TRACKS.md)：MoveIt 2、Apollo、Autoware 的分流规则
