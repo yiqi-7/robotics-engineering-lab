@@ -1,8 +1,8 @@
 # 选学与暂缓方向
 
-## MoveIt 2：选学
+## 阶段 12：MoveIt 2（选学）
 
-MoveIt 2 不阻塞 Fast DDS → Nav2 → 规划控制 → SLAM 主线。完成主线综合项目后，如果目标岗位涉及机械臂、抓取或工业机器人，再安排 1~2 周：
+MoveIt 2 不阻塞路线图 01–11 的主线。完成综合项目后，如果目标岗位涉及机械臂、抓取或工业机器人，再安排 1~2 周，按 [`教程 12`](tutorials/12-moveit2-optional.md) 学习：
 
 1. URDF/SRDF 与 Planning Scene；
 2. MoveGroup C++ API；

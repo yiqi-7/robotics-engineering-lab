@@ -1,44 +1,47 @@
-# 教程总入口：从 Fast DDS 到 SLAM
+# 教程索引
 
-这套教程服务一个目标：用工程师的方式理解机器人软件系统，并最终完成一个可复现的 `Nav2 + SLAM` 室内自主导航项目。
+这份仓库的主线按 `docs/ROADMAP.md` 的 12 个阶段组织：**一阶段一教程**。每章都遵循同一工程化骨架：
 
-它不是知识点百科，而是一条以系统问题为线索的学习路径。每个章节都按下面的顺序组织：
+`读完能做到什么 → 工程问题 → 系统位置 → 核心机制 → 参数与取舍 → 最小实验 → 故障诊断 → 指标与验收 → 深度边界`
 
-1. **先建立直觉**：用几句话知道它解决什么问题；
-2. **再看核心原理**：只展开影响设计和排障的部分；
-3. **然后做实验**：得到代码、日志、曲线或地图等证据；
-4. **最后工程化**：考虑接口、指标、故障、资源和可维护性。
+写作模板见 [`TUTORIAL_TEMPLATE.md`](TUTORIAL_TEMPLATE.md)。练习清单见 [`EXERCISES.md`](EXERCISES.md)，失败案例见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
+
+## 主线教程
+
+| 阶段 | 教程 | 优先级 | 学完应能做到 |
+|---|---|---|---|
+| 01 | [`01-fastdds.md`](tutorials/01-fastdds.md) | A 必须深入 | 解释消息为什么到达或不匹配，做 QoS 实验 |
+| 02 | [`02-fastdds-advanced.md`](tutorials/02-fastdds-advanced.md) | A 必须深入 | 按数据语义选 QoS，估算资源与延迟代价 |
+| 03 | [`03-ros2.md`](tutorials/03-ros2.md) | A 必须深入 | 组织节点、参数、通信、生命周期、TF 与 bag |
+| 04 | [`04-sim-robot.md`](tutorials/04-sim-robot.md) | A 必须深入 | 运行差速机器人仿真，验证里程计和传感器 |
+| 05 | [`05-nav2.md`](tutorials/05-nav2.md) | A 必须深入 | 从地图、定位、规划、控制排查目标点导航 |
+| 06 | [`06-slam-frontend.md`](tutorials/06-slam-frontend.md) | A 必须深入 | 实现帧间估计，识别初值、错配、退化与离群 |
+| 07 | [`07-slam-backend.md`](tutorials/07-slam-backend.md) | A 必须深入 | 建立位姿图，使用鲁棒核，跑通并评价一个 SLAM 系统 |
+| 08 | [`08-planning.md`](tutorials/08-planning.md) | A/B 分层 | 深入 Dijkstra/A*，经典理解 DWA/RRT* |
+| 09 | [`09-control.md`](tutorials/09-control.md) | A/B 分层 | 实现稳定 PID，理解 LQR/MPC 边界 |
+| 10 | [`10-integration.md`](tutorials/10-integration.md) | A 必须深入 | 接通 SLAM 建图、AMCL 定位与 Nav2 导航 |
+| 11 | [`11-project.md`](tutorials/11-project.md) | A 必须深入 | 交付可复现、有指标、有失败复盘的作品 |
+| 12 | [`12-moveit2-optional.md`](tutorials/12-moveit2-optional.md) | C 选学 | 知道机械臂规划的入口、组件与边界 |
+
+## 贯穿附录
+
+| 附录 | 用途 |
+|---|---|
+| [`appendix-engineering-practice.md`](tutorials/appendix-engineering-practice.md) | 测试、日志、指标、Git、开源阅读的通用规范 |
 
 ## 阅读顺序
 
-| 顺序 | 教程 | 学习深度 | 重点结果 |
-|---:|---|---|---|
-| 1 | [`01-fastdds.md`](tutorials/01-fastdds.md) | 必须深入 | 能解释消息为什么到达或不匹配，能做 QoS 实验 |
-| 2 | [`02-ros2.md`](tutorials/02-ros2.md) | 必须深入 | 能用 ROS 2 组织节点、参数、TF、bag 和通信 |
-| 3 | [`03-sim-robot.md`](tutorials/03-sim-robot.md) | 必须深入 | 能运行差速机器人仿真并检查传感器数据 |
-| 4 | [`04-nav2.md`](tutorials/04-nav2.md) | 必须深入 | 能从地图、定位、规划、控制一路排查目标点导航 |
-| 5 | [`05-slam.md`](tutorials/05-slam.md) | 必须深入 | 能理解并验证 SLAM 前端、后端、回环和评价指标 |
-| 6 | [`06-planning-control.md`](tutorials/06-planning-control.md) | 分层深入 | A*、Dijkstra、PID 深入，其他算法经典够用或二选一 |
-| 7 | [`07-capstone.md`](tutorials/07-capstone.md) | 必须深入 | 能完成并复现 Nav2 + SLAM 综合项目 |
-| 8 | [`08-engineering-practice.md`](tutorials/08-engineering-practice.md) | 贯穿全程 | 用测试、日志、指标和 Git 维护学习成果 |
+1. 主线按表格 01→12 顺序阅读；12 为选学，不阻塞主线交付；
+2. 每章先读“工程问题”和“系统位置”，再读“核心机制”；
+3. 每章实验至少做 A/B 两组，并记录指标；
+4. 故障先看该章“故障诊断”，再看 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)；
+5. 每完成一阶段，按 [`LEARNING_METHOD.md`](LEARNING_METHOD.md) 更新周记录；
+6. 工程实践附录随时查阅。
 
-## 每章的学习方法
+## 优先级说明
 
-第一次阅读一章时，不要试图记住所有名词。先回答四个问题：
+- **A 必须深入**：主线核心，要求能解释、能实现、能排障、能给出量化结论；
+- **B 经典够用**：掌握经典常见方案和适用边界，不展开全部变体；
+- **C 知道边界**：知道它能解决什么、代价是什么、何时再学。
 
-- 这个模块的输入是什么？
-- 它维护了什么状态？
-- 它输出什么，谁消费这个输出？
-- 出错时我能从哪里观察到？
-
-第二次阅读时，完成章节中的“最小实验”。第三次阅读时，对照“工程验收”检查自己是否能独立复现。
-
-## 主线与选学
-
-主线必须完成：Fast DDS、ROS 2、仿真机器人、Nav2、SLAM、规划控制和综合项目。工程排障时配合 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)，遇到名词时配合 [`GLOSSARY.md`](GLOSSARY.md)。
-
-MoveIt 2 只在机械臂方向需要时学习，见 [`OPTIONAL_TRACKS.md`](OPTIONAL_TRACKS.md)。百度 Apollo 和 Autoware 当前不占用学习计划。
-
-## 资料使用规则
-
-官方文档、源码和论文用于回答具体问题，不作为无目标的阅读清单。遇到版本差异时，以实际安装版本的官方文档和运行结果为准，并把版本号写入周记录。
+百度 Apollo、Autoware 当前不安排学习；移动机器人主线优先级见 [`OPTIONAL_TRACKS.md`](OPTIONAL_TRACKS.md)。

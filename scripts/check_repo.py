@@ -15,19 +15,38 @@ TEXT_CHECKS = [
     ("docs/ROADMAP.md", "百度 Apollo 和 Autoware 不进入当前计划"),
     ("docs/WEEKLY_PLAN.md", "Nav2 + SLAM 联调"),
     ("docs/WEEKLY_PLAN.md", "百度 Apollo、Autoware 不安排学习周"),
-    ("docs/TUTORIAL_INDEX.md", "05-slam.md"),
+    ("docs/TUTORIAL_INDEX.md", "一阶段一教程"),
+    ("docs/TUTORIAL_INDEX.md", "11-project.md"),
     ("docs/LEARNING_METHOD.md", "输入、状态、输出"),
 ]
 
 TUTORIALS = [
     "docs/tutorials/01-fastdds.md",
-    "docs/tutorials/02-ros2.md",
-    "docs/tutorials/03-sim-robot.md",
-    "docs/tutorials/04-nav2.md",
-    "docs/tutorials/05-slam.md",
-    "docs/tutorials/06-planning-control.md",
-    "docs/tutorials/07-capstone.md",
-    "docs/tutorials/08-engineering-practice.md",
+    "docs/tutorials/02-fastdds-advanced.md",
+    "docs/tutorials/03-ros2.md",
+    "docs/tutorials/04-sim-robot.md",
+    "docs/tutorials/05-nav2.md",
+    "docs/tutorials/06-slam-frontend.md",
+    "docs/tutorials/07-slam-backend.md",
+    "docs/tutorials/08-planning.md",
+    "docs/tutorials/09-control.md",
+    "docs/tutorials/10-integration.md",
+    "docs/tutorials/11-project.md",
+    "docs/tutorials/12-moveit2-optional.md",
+    "docs/tutorials/appendix-engineering-practice.md",
+]
+
+# Every tutorial is expected to carry the same engineering skeleton.
+HEADING_CHECKS = [
+    "读完能做到什么",
+    "工程问题",
+    "系统位置",
+    "核心机制",
+    "参数与取舍",
+    "最小实验",
+    "故障诊断",
+    "指标与验收",
+    "深度边界",
 ]
 
 
@@ -47,8 +66,12 @@ def main() -> int:
         if not path.is_file():
             errors.append(f"missing tutorial {rel}")
             continue
-        if len(path.read_text(encoding="utf-8")) < 1000:
+        text = path.read_text(encoding="utf-8")
+        if len(text) < 1000:
             errors.append(f"tutorial too short {rel}")
+        for heading in HEADING_CHECKS:
+            if heading not in text:
+                errors.append(f"tutorial skeleton missing in {rel}: {heading}")
 
     md_files = [
         p for p in ROOT.rglob("*.md")
@@ -69,7 +92,7 @@ def main() -> int:
             print(f"FAIL: {error}", file=sys.stderr)
         return 1
 
-    print(f"PASS: constraints, tutorials and links ({len(md_files)} markdown files)")
+    print(f"PASS: constraints, tutorials, skeleton and links ({len(md_files)} markdown files)")
     return 0
 
 
