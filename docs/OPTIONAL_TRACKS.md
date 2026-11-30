@@ -4,10 +4,11 @@
 
 MoveIt 2 不阻塞路线图 01–11 的主线。完成综合项目后，如果目标岗位涉及机械臂、抓取或工业机器人，再安排 1~2 周，按 [`教程 12`](tutorials/12-moveit2-optional.md) 学习：
 
-1. URDF/SRDF 与 Planning Scene；
-2. MoveGroup C++ API；
-3. OMPL 规划与碰撞检测；
-4. RViz2/Gazebo 中完成一个 6 轴机械臂 Pick & Place。
+1. 知道 URDF、SRDF 与 Planning Scene 各自负责什么；
+2. 跑通一个官方 MoveIt 2 示例，让机械臂规划到一个目标位姿；
+3. 能区分规划失败、碰撞约束失败和控制器执行失败。
+
+不要求自行实现规划算法、深入 OMPL 源码或完成完整 Pick & Place。只有岗位或项目明确需要时，才把 MoveGroup API、碰撞检测和执行器接口扩展成专项学习。
 
 触发条件：你明确选择机械臂方向，或综合项目需要机械臂执行器。
 

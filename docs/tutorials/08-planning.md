@@ -240,18 +240,22 @@ Dijkstra    15         ___          ___ms
 
 ## 9. 深度自检与权威参考
 
-深度自检：
+A 档（Dijkstra/A*）自检：
 
-1. 证明在非负边代价下 Dijkstra 的出队节点代价不会再被更短路径更新；
-2. 说明 A* 的启发式为什么必须可采纳，八邻域中对角线代价和“禁止穿角”如何影响一致性；
-3. 让 `h=0`、曼哈顿距离和加权启发式分别运行，记录扩展节点、路径代价和耗时，解释最优性变化；
-4. 构造 U 形障碍说明 DWA 的局部极小，再用固定随机种子比较 RRT* 的成功率、耗时和路径长度。
+1. 说明非负边代价下 Dijkstra 为什么不会错过更短路径；
+2. 说明 A* 启发式的可采纳性、八邻域对角线代价和“禁止穿角”如何影响最优性；
+3. 让 `h=0`、曼哈顿距离和加权启发式运行，记录扩展节点、路径代价和耗时。
+
+B 档（DWA/RRT*）只需二选一：
+
+4. 选择 DWA 或 RRT* 做一次代表性实验：DWA 记录权重/预测时间对轨迹的影响，RRT* 记录固定种子下的成功率/耗时/路径长度；
+5. 对另一个算法写一页选型说明，讲清输入、主要代价、适用场景和一个结构性失败；不要求证明渐近最优性或阅读源码。
 
 权威参考：
 
-- 必读：[Planning Algorithms](https://planning.cs.uiuc.edu/)（Steven M. LaValle）：图搜索、采样规划、完备性和最优性；
-- 必读基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)：构型空间和运动规划；
-- 工程对照：[Nav2 Documentation](https://docs.nav2.org/)：规划器插件、代价地图和控制链路；
+- A 档参考：[Planning Algorithms](https://planning.cs.uiuc.edu/)（Steven M. LaValle）；
+- B 档选读：[Modern Robotics](https://modernrobotics.northwestern.edu/)；
+- 工程对照：[Nav2 Documentation](https://docs.nav2.org/)；
 - 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
 
-完成 A 档的证据应包括 A*/Dijkstra 的边界测试、启发式对比表，以及 DWA 或 RRT* 的固定输入实验。
+A 档证据应包括 A*/Dijkstra 边界测试和启发式对比表；B 档只需一个选定算法的代表性实验与另一个算法的选型说明。

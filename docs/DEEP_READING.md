@@ -63,10 +63,10 @@ A 档主题至少要同时满足四件事：
 ## 阶段 07：SLAM 后端与工程实现
 
 - **必读官方**：[GTSAM Documentation and Tutorials](https://gtsam.org/)，重点看 factor graph、pose graph、smoothing、IMU preintegration 和 iSAM2 边界。
-- **必读工具文档**：[Ceres Solver documentation](https://ceres-solver.readthedocs.io/en/latest/)，用于非线性最小二乘、Loss function 和参数化的工程实现。
+- **选读工具文档**：[Ceres Solver documentation](https://ceres-solver.readthedocs.io/en/latest/)，需要使用 Ceres 时再看非线性最小二乘、Loss function 和参数化。
 - **必读经典**：*State Estimation for Robotics*（Timothy D. Barfoot, Cambridge University Press），重点读 SE(3)、协方差传播、EKF/因子图关系和可观性。
-- **必读论文**：[LIO-SAM](https://arxiv.org/abs/2007.00258)，重点看 IMU 预积分、去畸变、滑窗边际化和回环因子。
-- **深度任务**：推导二维位姿图残差与雅可比；解释信息矩阵为何是协方差的逆；比较滤波、全局位姿图和滑窗优化的状态边界；用错误回环实验验证 Huber/Cauchy 的影响。
+- **成熟系统三选一**：Cartographer、ORB-SLAM3、[LIO-SAM](https://arxiv.org/abs/2007.00258) 选一个跑通并读主流程；其余只写传感器、前端、后端、回环、线程和适用场景，不要求源码级阅读。
+- **深度任务**：推导二维位姿图残差与雅可比；解释信息矩阵为何是协方差的逆；比较滤波、全局位姿图和滑窗优化的状态边界；用错误回环实验验证鲁棒核的影响。
 - [回到教程 07](tutorials/07-slam-backend.md)
 
 ## 阶段 08：规划算法
@@ -74,7 +74,8 @@ A 档主题至少要同时满足四件事：
 - **必读理论**：[Planning Algorithms](https://planning.cs.uiuc.edu/)（Steven M. LaValle），重点读图搜索、采样规划、完备性和最优性。
 - **必读基础**：[Modern Robotics 配套课程](https://modernrobotics.northwestern.edu/)，重点看构型空间、约束和移动机器人规划。
 - **工程对照**：[Nav2 Documentation](https://docs.nav2.org/)，把 A*/Dijkstra 的算法输出和 Planner 插件的输入输出对应起来。
-- **深度任务**：证明启发式的可采纳性/一致性如何影响 A* 最优性；处理八邻域对角穿越；解释 DWA 局部极小和 RRT* 随机耗时为什么是结构性边界。
+- **A 档深度任务**：解释启发式的可采纳性/一致性、八邻域对角穿越和 A* 最优性，并完成边界测试。
+- **B 档深度任务（二选一）**：选择 DWA 或 RRT* 做一个代表性实验；另一个算法只写输入、代价/采样思想、适用场景和一个结构性失败，不要求完整证明或源码实现。
 - [回到教程 08](tutorials/08-planning.md)
 
 ## 阶段 09：控制算法
@@ -82,7 +83,8 @@ A 档主题至少要同时满足四件事：
 - **必读基础**：[Modern Robotics 配套课程](https://modernrobotics.northwestern.edu/)，重点看轨迹生成、PID、状态反馈和 LQR。
 - **经典教材**：*Feedback Control of Dynamic Systems*（Franklin, Powell, Emami-Naeini）；用于离散控制、稳定性、采样和延迟分析。
 - **工程基础**：*Robotics, Vision and Control*（Peter Corke, Springer），用于把控制模型放回移动机器人和传感器闭环。
-- **深度任务**：写出离散 PID 的实际 `dt` 版本；比较积分限幅、条件积分和 back-calculation；解释 Q/R 如何改变闭环取舍；用控制周期、反馈延迟和执行器饱和解释一次振荡。
+- **A 档深度任务**：写出离散 PID 的实际 `dt` 版本，处理积分和输出饱和，并用一次延迟/周期故障解释振荡。
+- **B 档深度任务（二选一）**：选择 LQR 或 MPC 做一个小仿真；另一个算法只说明模型、输入/状态、代价或约束和适用边界，不要求完整推导或实现优化器。
 - [回到教程 09](tutorials/09-control.md)
 
 ## 阶段 10：SLAM + Nav2 集成
@@ -102,9 +104,9 @@ A 档主题至少要同时满足四件事：
 
 ## 阶段 12：MoveIt 2 选学
 
-- **选读官方**：[MoveIt 2 Humble Documentation](https://moveit.picknik.ai/humble/index.html)，重点看 URDF/SRDF、Planning Scene、MoveGroup、运动学和规划插件的边界。
-- **选读基础**：[Modern Robotics](https://modernrobotics.northwestern.edu/)，补充机械臂运动学和构型空间概念。
-- **深度边界**：该阶段保持 C/选学；只有明确进入机械臂岗位或项目时，才把碰撞矩阵、规划空间和执行器接口提升为 A 档。
+- **选读官方**：[MoveIt 2 Humble Documentation](https://moveit.picknik.ai/humble/index.html)，只看 URDF/SRDF、Planning Scene、MoveGroup、规划器插件和控制器接口的职责边界。
+- **选读基础**：[Modern Robotics](https://modernrobotics.northwestern.edu/)，只补机械臂运动学和构型空间概念。
+- **C 档停止线**：跑通一个官方示例，能区分规划失败与执行失败，记录一个常见故障即可；不要求算法实现、源码阅读或完整 Pick & Place。
 - [回到教程 12](tutorials/12-moveit2-optional.md)
 
 ## 贯穿附录
@@ -115,4 +117,4 @@ A 档主题至少要同时满足四件事：
 
 ## 使用方式
 
-每条“深度任务”都应留下证据：推导写在学习记录，实验写出输入/输出/参数/指标，失败写出验证命令和修复后的回归结果。没有证据的“看过资料”不算完成 A 档学习。
+每条任务都应留下与档位匹配的证据：A 档保留推导、最小实现、边界实验和量化验收；B 档保留经典机制、选型说明和一个代表性实验；C/选学保留官方示例、组件边界和一个常见故障记录。没有证据的“看过资料”不算完成对应档位学习。

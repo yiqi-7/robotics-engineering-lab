@@ -258,19 +258,22 @@ s.t. x_{k+1} = A x_k + B u_k
 
 ## 9. 深度自检与权威参考
 
-深度自检：
+A 档（PID）自检：
 
 1. 写出带实际 `dt`、输出限幅和积分条件的离散 PID，并说明采样周期变化怎样改变 I/D 项；
-2. 比较积分限幅、条件积分和 back-calculation 的恢复行为，至少记录超调、恢复时间和稳态误差；
-3. 解释 Q/R 改变时 LQR 的状态误差、控制能量和闭环极点取舍；
-4. 给控制回路加入一拍反馈延迟和执行器饱和，判断振荡来自增益、延迟还是积分债务；
-5. 为控制周期设定一个可测预算，并用周期抖动 p99、跟踪误差和输出饱和率验收。
+2. 比较积分限幅或条件积分的恢复行为，记录超调、恢复时间和稳态误差；
+3. 给控制回路加入一拍反馈延迟和执行器饱和，用周期抖动、跟踪误差和输出饱和率解释一次振荡。
+
+B 档（LQR/MPC）只需二选一：
+
+4. 选择 LQR 或 MPC 做一个小仿真：LQR 说明 Q/R 对响应的影响，MPC 说明一个速度或加速度约束如何改变轨迹；
+5. 对另一个算法只写出模型、输入/状态、主要代价和适用边界，不要求完整推导 Riccati 方程或实现优化器。
 
 权威参考：
 
-- 必读基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)：轨迹生成、PID、状态反馈和 LQR；
-- 经典教材：*Feedback Control of Dynamic Systems*（Franklin、Powell、Emami-Naeini）；
-- 工程基础：*Robotics, Vision and Control*（Peter Corke, Springer）；
+- A 档参考：[Modern Robotics](https://modernrobotics.northwestern.edu/)；
+- B 档选读：*Feedback Control of Dynamic Systems*（Franklin、Powell、Emami-Naeini）；
+- 工程选读：*Robotics, Vision and Control*（Peter Corke, Springer）；
 - 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
 
-完成 A 档的证据应包括离散实现、四组参数数据、一次饱和/延迟故障和一个 LQR 或 MPC 仿真。
+A 档证据应包括离散 PID、参数数据和一次饱和/延迟故障；B 档只需一个选定算法的小仿真与另一个算法的选型说明。
