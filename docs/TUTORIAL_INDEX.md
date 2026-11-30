@@ -35,7 +35,7 @@
 2. 每章先读“工程问题”和“系统位置”，再读“核心机制”；
 3. 每章实验至少做 A/B 两组，并记录指标；
 4. 故障先看该章“故障诊断”，再看 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)；
-5. 每完成一阶段，按 [`LEARNING_METHOD.md`](LEARNING_METHOD.md) 更新周记录；
+5. 每完成一阶段，按 [`LEARNING_METHOD.md`](LEARNING_METHOD.md) 留下一条可追溯结论；可以使用总日志、实验 README、Issue、PR 或周记录，不要求每日或每周固定写 notes；
 6. 工程实践附录随时查阅。
 
 ## 优先级说明

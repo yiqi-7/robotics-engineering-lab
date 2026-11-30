@@ -1,6 +1,6 @@
 # 学习日志
 
-按日期追加。完整记录可以复制 [`notes/DAILY_LOG_TEMPLATE.md`](../notes/DAILY_LOG_TEMPLATE.md)，周复盘复制 [`notes/WEEKLY_REVIEW_TEMPLATE.md`](../notes/WEEKLY_REVIEW_TEMPLATE.md)。
+有实验、失败或重要决策时按日期追加。每日记录和周复盘都是可选的；需要时可以复制 [`notes/DAILY_LOG_TEMPLATE.md`](../notes/DAILY_LOG_TEMPLATE.md) 或 [`notes/WEEKLY_REVIEW_TEMPLATE.md`](../notes/WEEKLY_REVIEW_TEMPLATE.md)。
 
 ## 2026-11-06
 

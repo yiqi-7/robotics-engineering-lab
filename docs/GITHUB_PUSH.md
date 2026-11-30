@@ -27,7 +27,7 @@ origin  https://github.com/yiqi-7/robotics-engineering-lab.git
 ```powershell
 git status
 git add .
-git commit -m "docs: update weekly learning log"
+git commit -m "docs: update learning record"
 git push
 ```
 

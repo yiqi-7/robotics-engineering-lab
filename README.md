@@ -20,7 +20,7 @@
 2. 每个知识点先放回系统中：明确输入、状态、输出、依赖、故障信号和指标。
 3. 必须深入的内容做最小实现和边界测试；经典够用的内容以运行示例、配置理解和方案比较为主。
 4. 每周只保留一个主交付物。时间不足时压缩扩展阅读，不跳过主线验收。
-5. 每次学习记录学到了什么、验证了什么、出了什么问题、下一步如何推进。
+5. 每个阶段留下一条可追溯结论；每日记录和每周复盘按需使用，不要求打卡。
 
 ## 目录
 
@@ -70,10 +70,10 @@ git remote add origin <你的仓库地址>
 git push -u origin main
 ```
 
-建议每周一个学习记录，每阶段一个 Issue 和 PR。提交示例：
+建议在实验或阶段完成时留下一条学习记录；每阶段可建立一个 Issue 和 PR。提交示例：
 
 ```text
 feat(fastdds): add reliable qos comparison
 lab(slam): implement point to point icp baseline
-docs(weekly): record week 03 review
+docs(log): record experiment result
 ```

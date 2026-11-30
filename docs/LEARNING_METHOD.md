@@ -52,27 +52,31 @@
 - [ ] 有代码、配置或实验数据作为证据；
 - [ ] 能解释至少两个工程取舍；
 - [ ] 能指出一个失败边界和下一步改进；
-- [ ] 在 `logs/learning-log.md` 或周记录中留下结论；
+- [ ] 留下一条可追溯结论：可以写在 `logs/learning-log.md`、实验 README、Issue、PR 或提交说明中；每日和每周 notes 都不是硬性要求；
 - [ ] 有一个聚焦的 Git 提交或阶段 PR。
 
-## 每日节奏（建议 60~120 分钟）
+## 学习节奏（建议 60~120 分钟，不要求每天记录）
 
 - 10 分钟：回顾问题和上次结果，写今天唯一目标；
 - 15~25 分钟：只阅读完成今天实验所需的资料；
 - 35~60 分钟：编码、运行、调试或采集数据；
-- 10~20 分钟：记录指标、日志、截图和故障假设；
+- 10~20 分钟：有实验、失败或重要决策时记录指标和证据；没有新结论可以跳过；
 - 5 分钟：提交代码，写下一次的第一个动作。
+
+## 记录最低要求
+
+每日记录和每周复盘都是可选工具。没有实验、失败或重要决策的学习日，不需要为了打卡写空记录；一周没有新的阶段结论，也不需要强行创建周 note。阶段完成时保留一条能追溯到代码、配置、命令、结果或失败复盘的证据即可。
 
 ## GitHub 记录规范
 
-每周一个 `docs/weekly/YYYY-Www.md`，固定字段：`Goal`、`Commands`、`Result`、`Evidence`、`Failure/Fix`、`Next`。每个阶段建立一个 Issue，带验收清单；完成后开一个 PR，即使是个人仓库也保留自我审查记录。
+可以按周使用 `docs/weekly/YYYY-Www.md`，也可以在阶段结束时使用 `logs/learning-log.md`、实验 README、Issue 或 PR。推荐字段为 `Goal`、`Commands`、`Result`、`Evidence`、`Failure/Fix`、`Next`，但不要求每周固定提交一份。
 
 提交信息示例：
 
 - `feat(fastdds): add reliable qos comparison`
 - `lab(slam): implement point to point icp baseline`
 - `test(planning): cover blocked grid path`
-- `docs(weekly): record week 03 review`
+- `docs(log): record experiment result`
 - `fix(control): clamp pid integral term`
 
 数据集和 rosbag 不直接提交到仓库；提交下载脚本、版本、来源和校验和，需要时使用 Git LFS 或 Release。
