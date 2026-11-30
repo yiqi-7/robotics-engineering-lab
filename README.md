@@ -1,4 +1,4 @@
-# Robotics Learning Lab：从 Fast DDS 到 SLAM 与机器人综合实践
+# Robotics Engineering Lab：从 Fast DDS 到 SLAM 与机器人综合实践
 
 这是一个面向机器人软件开发的长期学习仓库，依据 `26机器人学习路线-.xlsx` 的第 16 阶段以后内容整理。学习重点按工程重要性分层：关键链路深入，常用算法掌握经典实现，暂时无项目价值的内容只了解边界。
 
@@ -63,7 +63,7 @@ cmake --build build -j
 ```bash
 git init
 git add .
-git commit -m "chore: initialize robotics learning lab"
+git commit -m "chore: initialize robotics engineering lab"
 git branch -M main
 git remote add origin <你的仓库地址>
 git push -u origin main

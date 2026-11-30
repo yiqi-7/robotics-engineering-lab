@@ -3,7 +3,7 @@
 本仓库已连接到：
 
 ```text
-https://github.com/yiqi-7/robotics-learning-lab
+https://github.com/yiqi-7/robotics-engineering-lab
 ```
 
 本地分支：
@@ -15,7 +15,7 @@ main
 远端：
 
 ```text
-origin  https://github.com/yiqi-7/robotics-learning-lab.git
+origin  https://github.com/yiqi-7/robotics-engineering-lab.git
 ```
 
 ## 以后如何上传
