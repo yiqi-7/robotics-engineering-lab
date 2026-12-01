@@ -2,7 +2,7 @@
 
 ## 阶段 12：MoveIt 2（选学）
 
-MoveIt 2 不阻塞路线图 01–11 的主线。完成综合项目后，如果目标岗位涉及机械臂、抓取或工业机器人，再安排 1~2 周，按 [`教程 12`](tutorials/12-moveit2-optional.md) 学习：
+MoveIt 2 不阻塞路线图 01–11 的主线。完成综合项目后，如果目标岗位涉及机械臂、抓取或工业机器人，再安排 1~2 周，按 [`教程 12`](../tutorials/12-moveit2-optional.md) 学习：
 
 1. 知道 URDF、SRDF 与 Planning Scene 各自负责什么；
 2. 跑通一个官方 MoveIt 2 示例，让机械臂规划到一个目标位姿；

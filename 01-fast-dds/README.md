@@ -13,7 +13,7 @@
 5. 做一次发现方式或共享内存的经典实验；
 6. 画出 ROS 2 `rclcpp → rmw_fastrtps_cpp → Fast DDS → transport` 链路。
 
-每个 A/B/C 条目具体去哪读、怎么练、留什么证据，见 [`../docs/FASTDDS_LEARNING_MAP.md`](../docs/FASTDDS_LEARNING_MAP.md)。只想快速点开官方页面，见 [`../docs/FASTDDS_DOC_LINKS.md`](../docs/FASTDDS_DOC_LINKS.md)。
+每个 A/B/C 条目具体去哪读、怎么练、留什么证据，见 [`../docs/fastdds/FASTDDS_LEARNING_MAP.md`](../docs/fastdds/FASTDDS_LEARNING_MAP.md)。只想快速点开官方页面，见 [`../docs/fastdds/FASTDDS_DOC_LINKS.md`](../docs/fastdds/FASTDDS_DOC_LINKS.md)。
 
 ## 工程验收
 

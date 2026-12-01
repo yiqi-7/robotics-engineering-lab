@@ -223,6 +223,6 @@ map → odom → base_link → sensor
 - 必读：[GTSAM Tutorials](https://gtsam.org/tutorials/)：观测如何成为因子、初值和协方差如何进入估计；
 - 必读：[Computer Vision: Algorithms and Applications](https://szeliski.org/Book/)（Richard Szeliski）：特征匹配、PnP、多视图几何和鲁棒估计；
 - 经典基础：*Probabilistic Robotics*（Thrun、Burgard、Fox），重点是观测模型、里程计模型和数据关联；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 完成 A 档的证据应包括 ICP 推导、二维四组实验、一次 PnP 拒绝案例和一份前端质量指标表。

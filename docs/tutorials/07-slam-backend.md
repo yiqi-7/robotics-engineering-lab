@@ -354,6 +354,6 @@ ros2 launch cartographer_ros offline_backpack_2d.launch.py
 - 必读：[Ceres Solver documentation](https://ceres-solver.readthedocs.io/en/latest/)：非线性最小二乘、Loss function 和参数化；
 - 必读经典：*State Estimation for Robotics*（Timothy D. Barfoot, Cambridge University Press）；
 - 必读论文：[LIO-SAM](https://arxiv.org/abs/2007.00258)：预积分、去畸变、滑窗边际化和回环因子；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 完成 A 档的证据应包括残差/雅可比推导、一次错误回环对比、ATE/RPE 结果和一份线程或资源故障复盘。

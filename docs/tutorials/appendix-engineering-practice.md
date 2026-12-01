@@ -191,7 +191,7 @@ README 必须说明：系统、编译器、ROS 2 发行版、Fast DDS 版本、E
 
 **C 知道边界**：大型项目管理、多仓库协作、发布流程。
 
-这一篇随时查阅。主线 12 个阶段的教程从 [`../TUTORIAL_INDEX.md`](../TUTORIAL_INDEX.md) 进入。
+这一篇随时查阅。主线 12 个阶段的教程从 [`../TUTORIAL_INDEX.md`](README.md) 进入。
 
 ## 9. 深度自检与权威参考
 
@@ -205,7 +205,7 @@ README 必须说明：系统、编译器、ROS 2 发行版、Fast DDS 版本、E
 权威参考：
 
 - 主线工程规则：[ROS 2 Tutorials](https://docs.ros.org/en/humble/Tutorials.html) 中的测试、launch 和 rosbag 实践；
-- 复现依赖：本仓库 [`DEEP_READING.md`](../DEEP_READING.md) 的“每条深度任务都留下证据”规则；
-- Git 和项目协作按本仓库 [`LEARNING_METHOD.md`](../LEARNING_METHOD.md) 执行。
+- 复现依赖：本仓库 [`DEEP_READING.md`](../practice/DEEP_READING.md) 的“每条深度任务都留下证据”规则；
+- Git 和项目协作按本仓库 [`LEARNING_METHOD.md`](../guides/LEARNING_METHOD.md) 执行。
 
 完成附录 A 档的证据应包括一份他人可复现的 README、至少一个边界测试和一条从指标回溯到提交的证据链。

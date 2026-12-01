@@ -239,6 +239,6 @@ ros2 bag record /scan /odom /tf /tf_static /clock -o sim_baseline
 - 必读：[ROS 2 URDF tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/URDF/URDF-Main.html)；
 - 必读：[ROS 2 Gazebo simulation tutorial](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Gazebo/Simulation-Gazebo.html)；
 - 经典基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)；需要移动机器人系统背景时阅读 *Introduction to Autonomous Mobile Robots*（Siegwart、Nourbakhsh、Scaramuzza）；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 完成 A 档的证据应包括运动学推导、1m/90°标定数据、一个时间故障和一份带元数据的 bag。

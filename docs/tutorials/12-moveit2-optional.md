@@ -198,6 +198,6 @@ C/选学自检：
 
 - 选读官方：[MoveIt 2 Humble Documentation](https://moveit.picknik.ai/humble/index.html)；
 - 选读基础：[Modern Robotics](https://modernrobotics.northwestern.edu/)；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 该阶段保持 C/选学：完成官方示例、组件边界和一次故障记录即可，不作为主线深度验收。

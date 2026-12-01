@@ -24,23 +24,23 @@
 
 ## 目录
 
-- [`docs/TUTORIAL_INDEX.md`](docs/TUTORIAL_INDEX.md)：教程总入口，按路线图 01–12 阶段顺序阅读，一阶段一教程
-- [`docs/TUTORIAL_TEMPLATE.md`](docs/TUTORIAL_TEMPLATE.md)：所有教程使用的工程化写作骨架
-- [`docs/DEEP_READING.md`](docs/DEEP_READING.md)：A档主题的权威资料、经典书籍和深度自检任务
-- [`docs/FASTDDS_LEARNING_MAP.md`](docs/FASTDDS_LEARNING_MAP.md)：Fast DDS 各 A/B/C 条目去哪读、怎么练、留什么证据
-- [`docs/FASTDDS_DOC_LINKS.md`](docs/FASTDDS_DOC_LINKS.md)：Fast DDS 官方文档直达清单（29 个链接，按 A→B→C 编号，可直接点开）
-- [`docs/EXERCISES.md`](docs/EXERCISES.md)：按 01–12 阶段整理的练习与实验索引
-- [`docs/ROADMAP.md`](docs/ROADMAP.md)：A/B/C 分层路线、阶段目标和验收标准
-- [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点
-- [`docs/SETUP.md`](docs/SETUP.md)：环境、构建和实验运行方式
-- [`docs/LEARNING_METHOD.md`](docs/LEARNING_METHOD.md)：工程师视角、深度分层、复盘和 GitHub 规范
-- [`docs/GITHUB_PUSH.md`](docs/GITHUB_PUSH.md)：本仓库的 GitHub 地址、日常推送步骤和 Token 注意事项
-- [`docs/GLOSSARY.md`](docs/GLOSSARY.md)：核心术语速查
-- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md)：跨模块排障手册
-- [`docs/OPTIONAL_TRACKS.md`](docs/OPTIONAL_TRACKS.md)：MoveIt 2、Apollo、Autoware 的分流规则
-- [`notes/DAILY_LOG_TEMPLATE.md`](notes/DAILY_LOG_TEMPLATE.md)：每日学习记录模板
-- [`notes/WEEKLY_REVIEW_TEMPLATE.md`](notes/WEEKLY_REVIEW_TEMPLATE.md)：周复盘模板
-- [`logs/learning-log.md`](logs/learning-log.md)：按日期追加学习记录
+完整导航见 [`docs/README.md`](docs/README.md)。`docs/` 按用途分目录：
+
+| 目录 | 内容 |
+|---|---|
+| [`docs/roadmap/`](docs/roadmap) | [路线图](docs/roadmap/ROADMAP.md)、[18 周计划](docs/roadmap/WEEKLY_PLAN.md)、[选学分流](docs/roadmap/OPTIONAL_TRACKS.md) |
+| [`docs/setup/`](docs/setup) | [环境、构建与平台分工](docs/setup/SETUP.md) |
+| [`docs/tutorials/`](docs/tutorials) | 12 章教程与附录，入口见[教程索引](docs/tutorials/README.md) |
+| [`docs/practice/`](docs/practice) | [练习清单](docs/practice/EXERCISES.md)、[深度阅读](docs/practice/DEEP_READING.md) |
+| [`docs/fastdds/`](docs/fastdds) | [学习地图](docs/fastdds/FASTDDS_LEARNING_MAP.md)、[官方文档直达清单](docs/fastdds/FASTDDS_DOC_LINKS.md) |
+| [`docs/reference/`](docs/reference) | [术语表](docs/reference/GLOSSARY.md)、[排障手册](docs/reference/TROUBLESHOOTING.md) |
+| [`docs/guides/`](docs/guides) | [学习方法](docs/guides/LEARNING_METHOD.md)、[写作模板](docs/guides/TUTORIAL_TEMPLATE.md)、[推送指南](docs/guides/GITHUB_PUSH.md) |
+| [`docs/decisions/`](docs/decisions) | 架构决策记录 |
+
+仓库其他部分：
+
+- [`notes/`](notes)：每日/每周记录模板（按需使用）
+- [`logs/learning-log.md`](logs/learning-log.md)：按日期追加的学习日志
 - [`projects/capstone/README.md`](projects/capstone/README.md)：主线综合项目说明
 
 ## 快速开始
@@ -61,9 +61,9 @@ cmake --build build -j
 ./build/cdr_idl_demo
 ```
 
-当前仓库中的 `fastdds_pubsub_demo` 是不依赖 Fast DDS SDK 的消息模型练习，用于先掌握发布订阅、序列号、丢包与 QoS 思维。`cdr_idl_demo` 实现真实的 CDR 字节编码规则，可用来验证字段偏移并复现"类型不一致导致静默错位"。安装 Fast DDS 后，再按 `docs/SETUP.md` 和对应阶段文档替换为真实 DDS 实验。
+当前仓库中的 `fastdds_pubsub_demo` 是不依赖 Fast DDS SDK 的消息模型练习，用于先掌握发布订阅、序列号、丢包与 QoS 思维。`cdr_idl_demo` 实现真实的 CDR 字节编码规则，可用来验证字段偏移并复现"类型不一致导致静默错位"。安装 Fast DDS 后，再按 `docs/setup/SETUP.md` 和对应阶段文档替换为真实 DDS 实验。
 
-环境分工与限制见 [`docs/SETUP.md`](docs/SETUP.md)：算法 demo 在 Windows 上即可运行，真实 DDS、ROS 2、Gazebo、Nav2 和 SLAM 需要 Linux。
+环境分工与限制见 [`docs/setup/SETUP.md`](docs/setup/SETUP.md)：算法 demo 在 Windows 上即可运行，真实 DDS、ROS 2、Gazebo、Nav2 和 SLAM 需要 Linux。
 
 ## GitHub 建议
 

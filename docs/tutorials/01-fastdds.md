@@ -193,7 +193,7 @@ DDS 匹配看的是 **Topic 名 + 类型名 + QoS**，类型名都叫 `Pose2D`�
 #### 3.4.3 传输
 
 - **传输**：同一主机优先共享内存（避免拷贝和协议栈开销），跨主机走 UDPv4。共享内存配置错误时会静默回退到 UDP，性能下降但不报错。
-- 注意区分三种"不走网络"的机制：**进程内交付（intra-process）**、**数据共享（data-sharing）**、**共享内存传输（SHM transport）**，适用场景和配置方式都不同，详见 [`docs/FASTDDS_LEARNING_MAP.md`](../FASTDDS_LEARNING_MAP.md) 的 B2。
+- 注意区分三种"不走网络"的机制：**进程内交付（intra-process）**、**数据共享（data-sharing）**、**共享内存传输（SHM transport）**，适用场景和配置方式都不同，详见 [`docs/fastdds/FASTDDS_LEARNING_MAP.md`](../fastdds/FASTDDS_LEARNING_MAP.md) 的 B2。
 
 ### 3.5 与 ROS 2 的关系
 
@@ -333,9 +333,9 @@ Windows 上程序会自动把控制台切到 UTF-8；如果仍然乱码，先执
 
 **C 知道边界**：RTPS 报文格式、发现协议的字段级实现、传输插件内部线程模型。遇到性能瓶颈再回来看。
 
-> **这些条目具体去哪读、怎么练、留什么证据**，见 [`docs/FASTDDS_LEARNING_MAP.md`](../FASTDDS_LEARNING_MAP.md)。该文件给出每个条目的官方页面链接、可执行实验和验收清单。
+> **这些条目具体去哪读、怎么练、留什么证据**，见 [`docs/fastdds/FASTDDS_LEARNING_MAP.md`](../fastdds/FASTDDS_LEARNING_MAP.md)。该文件给出每个条目的官方页面链接、可执行实验和验收清单。
 >
-> **只想快速点开官方页面**：见 [`docs/FASTDDS_DOC_LINKS.md`](../FASTDDS_DOC_LINKS.md)（一页列全 29 个链接，按 A→B→C 编号）。
+> **只想快速点开官方页面**：见 [`docs/fastdds/FASTDDS_DOC_LINKS.md`](../fastdds/FASTDDS_DOC_LINKS.md)（一页列全 29 个链接，按 A→B→C 编号）。
 
 下一章进入 QoS 细节、传输优化和性能边界——那是“能跑”到“能扛”的分界。
 
@@ -352,6 +352,6 @@ Windows 上程序会自动把控制台切到 UTF-8；如果仍然乱码，先执
 
 - 必读：[Fast DDS Documentation](https://fast-dds.docs.eprosima.com/en/latest/)：对照 DDS 层、发现、QoS 和传输实现；
 - 必读：[OMG DDS 1.4 Specification](https://www.omg.org/spec/DDS/1.4/)：核对 QoS 请求/提供兼容性和实体语义；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 完成 A 档的证据应包括：一张链路图、四种故障记录、一次缓存计算和一组匹配/延迟指标。

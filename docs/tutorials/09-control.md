@@ -274,6 +274,6 @@ B 档（LQR/MPC）只需二选一：
 - A 档参考：[Modern Robotics](https://modernrobotics.northwestern.edu/)；
 - B 档选读：*Feedback Control of Dynamic Systems*（Franklin、Powell、Emami-Naeini）；
 - 工程选读：*Robotics, Vision and Control*（Peter Corke, Springer）；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 A 档证据应包括离散 PID、参数数据和一次饱和/延迟故障；B 档只需一个选定算法的小仿真与另一个算法的选型说明。

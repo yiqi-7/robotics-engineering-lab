@@ -227,6 +227,6 @@ navigation launch
 - 必读：[Nav2 Documentation](https://docs.nav2.org/)：建图、定位、Lifecycle、Planner、Controller 和 Behavior Tree；
 - 必读：[ROS 2 large-project launch tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.html)；
 - 复现工具：[rosbag2 QoS override](https://docs.ros.org/en/humble/How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback.html)；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 完成 A 档的证据应包括模式切换图、四种集成故障记录和一份多轮导航统计。

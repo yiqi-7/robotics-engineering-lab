@@ -212,6 +212,6 @@ BEST_EFFORT     ___ms     ___ms     ___      ___MB
 - 必读：[Fast DDS Documentation](https://fast-dds.docs.eprosima.com/en/latest/)：QoS、RTPS、Discovery、Transports 和 Data-sharing；
 - 必读：[ROS 2 DDS tuning](https://docs.ros.org/en/humble/How-To-Guides/DDS-tuning.html)：把 DDS 参数放回 ROS 2/RMW 链路；
 - 规范边界：[OMG Specifications](https://www.omg.org/spec/)：需要研究 RTPS 报文时从标准入口确认版本；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 完成 A 档的证据应包括一份延迟/丢包/内存基线报告和一次共享内存失效复盘。

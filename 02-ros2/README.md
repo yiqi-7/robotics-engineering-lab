@@ -4,7 +4,7 @@
 
 ## 工程骨架
 
-已创建 `robot_intro_pkg` ROS 2 包骨架，包含 Topic 示例源文件、参数模板和 launch 模板。源文件故意保留 TODO，需要在 Ubuntu 22.04 + ROS 2 Humble 环境完成并实现 `docs/EXERCISES.md` 中阶段 03 的 03-R1~03-R7 练习。
+已创建 `robot_intro_pkg` ROS 2 包骨架，包含 Topic 示例源文件、参数模板和 launch 模板。源文件故意保留 TODO，需要在 Ubuntu 22.04 + ROS 2 Humble 环境完成并实现 `docs/practice/EXERCISES.md` 中阶段 03 的 03-R1~03-R7 练习。
 
 ## 工程验收
 

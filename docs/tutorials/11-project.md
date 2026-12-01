@@ -252,6 +252,6 @@ projects/capstone/
 
 - 必读：[Nav2 Documentation](https://docs.nav2.org/)：部署、行为树和导航链路；
 - 必读：[ROS 2 large-project launch tutorial](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects.html)；
-- 工程实践按本仓库 [`appendix-engineering-practice.md`](appendix-engineering-practice.md) 和 [`DEEP_READING.md`](../DEEP_READING.md) 执行。
+- 工程实践按本仓库 [`appendix-engineering-practice.md`](appendix-engineering-practice.md) 和 [`DEEP_READING.md`](../practice/DEEP_READING.md) 执行。
 
 完成 A 档的证据应包括一个冷启动记录、三轮统计、一次完整失败复盘和可独立运行的 README。

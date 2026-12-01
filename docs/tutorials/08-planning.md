@@ -256,6 +256,6 @@ B 档（DWA/RRT*）只需二选一：
 - A 档参考：[Planning Algorithms](https://planning.cs.uiuc.edu/)（Steven M. LaValle）；
 - B 档选读：[Modern Robotics](https://modernrobotics.northwestern.edu/)；
 - 工程对照：[Nav2 Documentation](https://docs.nav2.org/)；
-- 资料总表见 [`docs/DEEP_READING.md`](../DEEP_READING.md)。
+- 资料总表见 [`docs/practice/DEEP_READING.md`](../practice/DEEP_READING.md)。
 
 A 档证据应包括 A*/Dijkstra 边界测试和启发式对比表；B 档只需一个选定算法的代表性实验与另一个算法的选型说明。

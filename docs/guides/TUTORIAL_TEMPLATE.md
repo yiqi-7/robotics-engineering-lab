@@ -56,6 +56,6 @@
 
 ## 与其他文档的关系
 
-- 章节讲原理和实验，`docs/EXERCISES.md` 讲练习清单和交付物；
-- 章节内的故障表是局部排障，`docs/TROUBLESHOOTING.md` 是跨模块排障；
-- 名词解释集中在 `docs/GLOSSARY.md`，章节内不重复定义。
+- 章节讲原理和实验，`docs/practice/EXERCISES.md` 讲练习清单和交付物；
+- 章节内的故障表是局部排障，`docs/reference/TROUBLESHOOTING.md` 是跨模块排障；
+- 名词解释集中在 `docs/reference/GLOSSARY.md`，章节内不重复定义。

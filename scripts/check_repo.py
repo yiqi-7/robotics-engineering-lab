@@ -10,20 +10,20 @@ ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 TEXT_CHECKS = [
-    ("docs/ROADMAP.md", "SLAM（必学重点）"),
-    ("docs/ROADMAP.md", "MoveIt 2 | C/选学"),
-    ("docs/ROADMAP.md", "百度 Apollo 和 Autoware 不进入当前计划"),
-    ("docs/WEEKLY_PLAN.md", "Nav2 + SLAM 联调"),
-    ("docs/WEEKLY_PLAN.md", "百度 Apollo、Autoware 不安排学习周"),
-    ("docs/TUTORIAL_INDEX.md", "一阶段一教程"),
-    ("docs/TUTORIAL_INDEX.md", "11-project.md"),
-    ("docs/LEARNING_METHOD.md", "输入、状态、输出"),
-    ("docs/FASTDDS_LEARNING_MAP.md", "去哪读"),
-    ("docs/FASTDDS_LEARNING_MAP.md", "怎么练"),
-    ("docs/FASTDDS_LEARNING_MAP.md", "停在哪"),
-    ("docs/FASTDDS_DOC_LINKS.md", "A 档：必须深入"),
-    ("docs/FASTDDS_DOC_LINKS.md", "B 档：经典够用"),
-    ("docs/FASTDDS_DOC_LINKS.md", "C 档：知道边界"),
+    ("docs/roadmap/ROADMAP.md", "SLAM（必学重点）"),
+    ("docs/roadmap/ROADMAP.md", "MoveIt 2 | C/选学"),
+    ("docs/roadmap/ROADMAP.md", "百度 Apollo 和 Autoware 不进入当前计划"),
+    ("docs/roadmap/WEEKLY_PLAN.md", "Nav2 + SLAM 联调"),
+    ("docs/roadmap/WEEKLY_PLAN.md", "百度 Apollo、Autoware 不安排学习周"),
+    ("docs/tutorials/README.md", "一阶段一教程"),
+    ("docs/tutorials/README.md", "11-project.md"),
+    ("docs/guides/LEARNING_METHOD.md", "输入、状态、输出"),
+    ("docs/fastdds/FASTDDS_LEARNING_MAP.md", "去哪读"),
+    ("docs/fastdds/FASTDDS_LEARNING_MAP.md", "怎么练"),
+    ("docs/fastdds/FASTDDS_LEARNING_MAP.md", "停在哪"),
+    ("docs/fastdds/FASTDDS_DOC_LINKS.md", "A 档：必须深入"),
+    ("docs/fastdds/FASTDDS_DOC_LINKS.md", "B 档：经典够用"),
+    ("docs/fastdds/FASTDDS_DOC_LINKS.md", "C 档：知道边界"),
 ]
 
 TUTORIALS = [

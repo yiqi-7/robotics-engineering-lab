@@ -6,7 +6,7 @@
 **固定版本**：把链接里的 `latest` 换成具体版本号（例如 `3.6.2`），避免以后文档更新导致界面和内容对不上。
 
 - 学习地图（含"怎么练"和验收标准）：[`FASTDDS_LEARNING_MAP.md`](FASTDDS_LEARNING_MAP.md)
-- 教程 01：[`tutorials/01-fastdds.md`](tutorials/01-fastdds.md)
+- 教程 01：[`tutorials/01-fastdds.md`](../tutorials/01-fastdds.md)
 
 ---
 
