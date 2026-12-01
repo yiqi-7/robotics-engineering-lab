@@ -337,7 +337,7 @@ Windows 上程序会自动把控制台切到 UTF-8；如果仍然乱码，先执
 >
 > **只想快速点开官方页面**：见 [`docs/fastdds/FASTDDS_DOC_LINKS.md`](../fastdds/FASTDDS_DOC_LINKS.md)（一页列全 29 个链接，按 A→B→C 编号）。
 >
-> **想离线阅读**：32 页官方正文已抓成本地快照，见 [`docs/official/fastdds/`](../official/fastdds/README.md)，不联网也能读。
+> **想离线阅读**：全部讲解页（不含 API 参考）已抓成本地快照，见 [`docs/official/fastdds/`](../official/fastdds/README.md)，不联网也能读。
 
 下一章进入 QoS 细节、传输优化和性能边界——那是“能跑”到“能扛”的分界。
 

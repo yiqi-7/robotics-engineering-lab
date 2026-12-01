@@ -19,11 +19,18 @@ powershell -ExecutionPolicy Bypass -File scripts/run_smoke_tests.ps1
 ## 抓取官方文档（离线阅读）
 
 ```bash
-python scripts/fetch_official_docs.py            # 抓全部
-python scripts/fetch_official_docs.py --only 05-status 27-rtps-layer
+python scripts/fetch_official_docs.py                                  # 抓全部
+python scripts/fetch_official_docs.py --only fastdds/dds_layer/core/status
 ```
 
-把 `docs/official/` 下的官方文档正文抓成本地 Markdown。只提取正文、丢弃导航，链接改绝对地址，因此不会产生死链。每页写入来源 URL 和抓取日期。**内容版权归原作者所有（Fast DDS 文档为 Apache-2.0）**，快照仅供离线阅读，以官网为准；不镜像版权受限的 OMG 规范原文。
+把 Fast DDS 官方文档的**讲解页**抓成本地 Markdown，输出到 `docs/official/fastdds/`，目录结构镜像官网路径。
+
+- 页面清单从官网 `searchindex.js` 自动发现，新增文档无需手工登记；
+- **排除 API 参考**（`api_reference/`、`python_api_reference/`）以及发布说明、容器部署页；
+- 只提取正文，丢弃导航；已镜像页面之间的链接改成相对 `.md`，图片下载到 `assets/`，其余保持官网地址；
+- 每页写入来源 URL、抓取日期和许可说明。
+
+**内容版权归原作者所有（Fast DDS 文档为 Apache-2.0）**，快照仅供离线阅读，以官网为准；不镜像版权受限的 OMG 规范原文。
 
 依赖：Python 3 + `beautifulsoup4`，以及可用的 `curl`。
 

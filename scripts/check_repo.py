@@ -8,6 +8,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+# 只把形如路径的目标当本地链接，散文/代码里的 [x](y) 不参与检查
+BAD_TARGET_CHARS = set('"\'`,<>*[]')
+
+
+def looks_like_path(target: str) -> bool:
+    if not target or target.startswith("\\"):
+        return False
+    if target.startswith(("http://", "https://", "mailto:", "#")):
+        return False
+    return not (set(target) & BAD_TARGET_CHARS) and not any(c.isspace() for c in target)
 
 TEXT_CHECKS = [
     ("docs/roadmap/ROADMAP.md", "SLAM（必学重点）"),
@@ -58,6 +68,19 @@ HEADING_CHECKS = [
 ]
 
 
+def strip_code_fences(text: str) -> str:
+    """去掉 ``` 围栏代码块和行内代码，避免把代码里的 [x](y) 当成链接。"""
+    out: list[str] = []
+    inside = False
+    for line in text.splitlines():
+        if line.lstrip().startswith("```"):
+            inside = not inside
+            out.append("")
+            continue
+        out.append("" if inside else re.sub(r"`[^`]*`", "", line))
+    return "\n".join(out)
+
+
 def main() -> int:
     errors: list[str] = []
 
@@ -85,11 +108,20 @@ def main() -> int:
         p for p in ROOT.rglob("*.md")
         if "build" not in p.parts and ".git" not in p.parts
     ]
+
+    snapshot = list((ROOT / "docs" / "official" / "fastdds").rglob("*.md"))
+    if len(snapshot) < 150:
+        errors.append(
+            f"offline snapshot too small: {len(snapshot)} pages (expected >= 150), "
+            "run scripts/fetch_official_docs.py"
+        )
     for path in md_files:
-        text = path.read_text(encoding="utf-8")
+        text = strip_code_fences(path.read_text(encoding="utf-8"))
         for match in LINK_RE.finditer(text):
             target = match.group(1).split("#", 1)[0]
             if not target or target.startswith(("http://", "https://", "#", "mailto:")):
+                continue
+            if not looks_like_path(target):
                 continue
             resolved = (path.parent / target).resolve()
             if not resolved.exists():

@@ -3,7 +3,7 @@
 > 一页打开全部要看的页面，**按顺序点即可**，不需要自己在文档树里翻。
 > 全部链接均已验证可访问（HTTP 200）。当前 `latest` 对应 **3.6.2 / 3.7.0.1 Pro**。
 >
-> **不想逐页点官网**：这些页面正文已抓成本地快照，见 [`../official/fastdds/README.md`](../official/fastdds/README.md)，可完全离线阅读。官网仍是权威来源。
+> **不想逐页点官网**：全部讲解页（不含 API 参考）已抓成本地快照，见 [`../official/fastdds/README.md`](../official/fastdds/README.md)，可完全离线阅读。官网仍是权威来源。
 
 **固定版本**：把链接里的 `latest` 换成具体版本号（例如 `3.6.2`），避免以后文档更新导致界面和内容对不上。
 - 学习地图（含"怎么练"和验收标准）：[`FASTDDS_LEARNING_MAP.md`](FASTDDS_LEARNING_MAP.md)

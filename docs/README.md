@@ -38,7 +38,7 @@ docs/
 │   ├── FASTDDS_LEARNING_MAP.md  每个 A/B/C 条目去哪读、怎么练
 │   └── FASTDDS_DOC_LINKS.md     官方文档直达清单
 ├── official/                 官方文档离线快照
-│   └── fastdds/              32 页正文（Apache-2.0，附来源与抓取日期）
+│   └── fastdds/              讲解页正文（不含 API 参考），附来源与抓取日期
 ├── reference/                速查
 │   ├── GLOSSARY.md           术语表
 │   └── TROUBLESHOOTING.md    跨模块排障

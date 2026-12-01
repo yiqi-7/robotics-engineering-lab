@@ -1,0 +1,8 @@
+# 防止 Git 对二进制/图片资源做行尾转换和文本 diff
+*.svg binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
