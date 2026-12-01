@@ -14,7 +14,20 @@
 #include <string>
 #include <vector>
 
+#if defined(_WIN32)
+#include <windows.h>
+#endif
+
 namespace {
+
+// Windows 控制台默认按系统代码页(936/GBK)解释字节，UTF-8 中文会显示成乱码。
+// 程序输出的是 UTF-8，所以在写任何内容前把控制台切到 UTF-8(65001)。
+void configure_console_encoding() {
+#if defined(_WIN32)
+  SetConsoleOutputCP(CP_UTF8);
+  SetConsoleCP(CP_UTF8);
+#endif
+}
 
 // ---------------------------------------------------------------- CDR 写入
 // 规则：每个成员先补齐到自身大小的整数倍，再按小端写入值。
@@ -254,6 +267,7 @@ bool nearly_equal(double lhs, double rhs) {
 }  // namespace
 
 int main() {
+  configure_console_encoding();
   bool pass = true;
 
   // 发布端认为机器人在 (1.5, 2.0)，朝向 0.5 rad。

@@ -47,8 +47,9 @@
 
 ```powershell
 cmake -S . -B build
-cmake --build build --config Release
-.\build\Release\fastdds_pubsub_demo.exe
+cmake --build build --config Debug
+.\build\Debug\fastdds_pubsub_demo.exe
+.\build\Debug\cdr_idl_demo.exe
 ```
 
 如果使用 Linux：
@@ -57,9 +58,12 @@ cmake --build build --config Release
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build -j
 ./build/fastdds_pubsub_demo
+./build/cdr_idl_demo
 ```
 
 当前仓库中的 `fastdds_pubsub_demo` 是不依赖 Fast DDS SDK 的消息模型练习，用于先掌握发布订阅、序列号、丢包与 QoS 思维。`cdr_idl_demo` 实现真实的 CDR 字节编码规则，可用来验证字段偏移并复现"类型不一致导致静默错位"。安装 Fast DDS 后，再按 `docs/SETUP.md` 和对应阶段文档替换为真实 DDS 实验。
+
+环境分工与限制见 [`docs/SETUP.md`](docs/SETUP.md)：算法 demo 在 Windows 上即可运行，真实 DDS、ROS 2、Gazebo、Nav2 和 SLAM 需要 Linux。
 
 ## GitHub 建议
 

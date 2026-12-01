@@ -285,6 +285,8 @@ cmake --build build --config Debug
 
 自己动手改：在 `src/fastdds/cdr_idl_demo.cpp` 里给 `NamedPose` 加一个字段，重新编译，看偏移和总长度怎么变。
 
+Windows 上程序会自动把控制台切到 UTF-8；如果仍然乱码，先执行 `chcp 65001` 或改用 Windows Terminal。Linux 默认就是 UTF-8，无需处理。
+
 ## 6. 故障诊断
 
 按概率排序，从上往下查：
