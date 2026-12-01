@@ -21,6 +21,9 @@ TEXT_CHECKS = [
     ("docs/FASTDDS_LEARNING_MAP.md", "去哪读"),
     ("docs/FASTDDS_LEARNING_MAP.md", "怎么练"),
     ("docs/FASTDDS_LEARNING_MAP.md", "停在哪"),
+    ("docs/FASTDDS_DOC_LINKS.md", "A 档：必须深入"),
+    ("docs/FASTDDS_DOC_LINKS.md", "B 档：经典够用"),
+    ("docs/FASTDDS_DOC_LINKS.md", "C 档：知道边界"),
 ]
 
 TUTORIALS = [

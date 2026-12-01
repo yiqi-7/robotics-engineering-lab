@@ -332,6 +332,8 @@ cmake --build build --config Debug
 **C 知道边界**：RTPS 报文格式、发现协议的字段级实现、传输插件内部线程模型。遇到性能瓶颈再回来看。
 
 > **这些条目具体去哪读、怎么练、留什么证据**，见 [`docs/FASTDDS_LEARNING_MAP.md`](../FASTDDS_LEARNING_MAP.md)。该文件给出每个条目的官方页面链接、可执行实验和验收清单。
+>
+> **只想快速点开官方页面**：见 [`docs/FASTDDS_DOC_LINKS.md`](../FASTDDS_DOC_LINKS.md)（一页列全 29 个链接，按 A→B→C 编号）。
 
 下一章进入 QoS 细节、传输优化和性能边界——那是“能跑”到“能扛”的分界。
 

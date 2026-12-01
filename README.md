@@ -28,6 +28,7 @@
 - [`docs/TUTORIAL_TEMPLATE.md`](docs/TUTORIAL_TEMPLATE.md)：所有教程使用的工程化写作骨架
 - [`docs/DEEP_READING.md`](docs/DEEP_READING.md)：A档主题的权威资料、经典书籍和深度自检任务
 - [`docs/FASTDDS_LEARNING_MAP.md`](docs/FASTDDS_LEARNING_MAP.md)：Fast DDS 各 A/B/C 条目去哪读、怎么练、留什么证据
+- [`docs/FASTDDS_DOC_LINKS.md`](docs/FASTDDS_DOC_LINKS.md)：Fast DDS 官方文档直达清单（29 个链接，按 A→B→C 编号，可直接点开）
 - [`docs/EXERCISES.md`](docs/EXERCISES.md)：按 01–12 阶段整理的练习与实验索引
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)：A/B/C 分层路线、阶段目标和验收标准
 - [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点

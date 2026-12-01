@@ -6,7 +6,7 @@
 
 写作模板见 [`TUTORIAL_TEMPLATE.md`](TUTORIAL_TEMPLATE.md)。按阶段整理的官方教程、经典书籍、论文和深度任务见 [`DEEP_READING.md`](DEEP_READING.md)。练习清单见 [`EXERCISES.md`](EXERCISES.md)，失败案例见 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
 
-阶段 01 的 A/B/C 每个条目具体“去哪读、怎么练、留什么证据”，见 [`FASTDDS_LEARNING_MAP.md`](FASTDDS_LEARNING_MAP.md)。
+阶段 01 的 A/B/C 每个条目具体“去哪读、怎么练、留什么证据”，见 [`FASTDDS_LEARNING_MAP.md`](FASTDDS_LEARNING_MAP.md)；只想快速点开官方页面，见 [`FASTDDS_DOC_LINKS.md`](FASTDDS_DOC_LINKS.md)。
 
 ## 主线教程
 
