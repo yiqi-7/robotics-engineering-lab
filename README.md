@@ -33,6 +33,7 @@
 | [`docs/tutorials/`](docs/tutorials) | 12 章教程与附录，入口见[教程索引](docs/tutorials/README.md) |
 | [`docs/practice/`](docs/practice) | [练习清单](docs/practice/EXERCISES.md)、[深度阅读](docs/practice/DEEP_READING.md) |
 | [`docs/fastdds/`](docs/fastdds) | [学习地图](docs/fastdds/FASTDDS_LEARNING_MAP.md)、[官方文档直达清单](docs/fastdds/FASTDDS_DOC_LINKS.md) |
+| [`docs/official/`](docs/official) | [Fast DDS 官方文档离线快照](docs/official/fastdds/README.md)：32 页正文，可离线阅读 |
 | [`docs/reference/`](docs/reference) | [术语表](docs/reference/GLOSSARY.md)、[排障手册](docs/reference/TROUBLESHOOTING.md) |
 | [`docs/guides/`](docs/guides) | [学习方法](docs/guides/LEARNING_METHOD.md)、[写作模板](docs/guides/TUTORIAL_TEMPLATE.md)、[推送指南](docs/guides/GITHUB_PUSH.md) |
 | [`docs/decisions/`](docs/decisions) | 架构决策记录 |

@@ -336,6 +336,8 @@ Windows 上程序会自动把控制台切到 UTF-8；如果仍然乱码，先执
 > **这些条目具体去哪读、怎么练、留什么证据**，见 [`docs/fastdds/FASTDDS_LEARNING_MAP.md`](../fastdds/FASTDDS_LEARNING_MAP.md)。该文件给出每个条目的官方页面链接、可执行实验和验收清单。
 >
 > **只想快速点开官方页面**：见 [`docs/fastdds/FASTDDS_DOC_LINKS.md`](../fastdds/FASTDDS_DOC_LINKS.md)（一页列全 29 个链接，按 A→B→C 编号）。
+>
+> **想离线阅读**：32 页官方正文已抓成本地快照，见 [`docs/official/fastdds/`](../official/fastdds/README.md)，不联网也能读。
 
 下一章进入 QoS 细节、传输优化和性能边界——那是“能跑”到“能扛”的分界。
 

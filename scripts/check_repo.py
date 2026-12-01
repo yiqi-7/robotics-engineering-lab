@@ -24,6 +24,7 @@ TEXT_CHECKS = [
     ("docs/fastdds/FASTDDS_DOC_LINKS.md", "A 档：必须深入"),
     ("docs/fastdds/FASTDDS_DOC_LINKS.md", "B 档：经典够用"),
     ("docs/fastdds/FASTDDS_DOC_LINKS.md", "C 档：知道边界"),
+    ("docs/official/fastdds/README.md", "离线快照"),
 ]
 
 TUTORIALS = [

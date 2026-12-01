@@ -14,6 +14,17 @@ python scripts/check_repo.py
 powershell -ExecutionPolicy Bypass -File scripts/run_smoke_tests.ps1
 ```
 
-`check_repo.py` 检查路线约束、教程完整性和 Markdown 链接，可在 Windows/Linux 使用。`run_smoke_tests.ps1` 在 Windows 上构建并运行 4 个 C++ 基础实验；Linux 环境下可直接使用根目录 CMake 命令。
+`check_repo.py` 检查路线约束、教程完整性和 Markdown 链接，可在 Windows/Linux 使用。`run_smoke_tests.ps1` 在 Windows 上构建并运行 5 个 C++ 基础实验；Linux 环境下可直接使用根目录 CMake 命令。
+
+## 抓取官方文档（离线阅读）
+
+```bash
+python scripts/fetch_official_docs.py            # 抓全部
+python scripts/fetch_official_docs.py --only 05-status 27-rtps-layer
+```
+
+把 `docs/official/` 下的官方文档正文抓成本地 Markdown。只提取正文、丢弃导航，链接改绝对地址，因此不会产生死链。每页写入来源 URL 和抓取日期。**内容版权归原作者所有（Fast DDS 文档为 Apache-2.0）**，快照仅供离线阅读，以官网为准；不镜像版权受限的 OMG 规范原文。
+
+依赖：Python 3 + `beautifulsoup4`，以及可用的 `curl`。
 
 当前 CMake 目标可以直接使用根目录的构建命令运行。ROS 2 脚本在安装 ROS 2 Humble 后按阶段补充。

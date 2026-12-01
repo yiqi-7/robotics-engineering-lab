@@ -4,6 +4,8 @@
 
 > **只想快速点开官方页面**：见 [`FASTDDS_DOC_LINKS.md`](FASTDDS_DOC_LINKS.md)，一页列全 29 个链接，按 A→B→C 顺序编号，直接点。
 
+> **想离线阅读**：这些页面（含安装和 HelloWorld）的正文已抓成本地快照，见 [`../official/fastdds/README.md`](../official/fastdds/README.md)。
+
 ## 0. 怎么用这张地图
 
 每个条目固定四栏：

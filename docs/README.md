@@ -10,6 +10,7 @@
 | 找练习和交付物 | [`practice/EXERCISES.md`](practice/EXERCISES.md) |
 | 找权威资料和深度任务 | [`practice/DEEP_READING.md`](practice/DEEP_READING.md) |
 | 深入 Fast DDS | [`fastdds/`](fastdds) |
+| 离线读官方文档 | [`official/fastdds/`](official/fastdds/README.md) |
 | 查术语、查故障 | [`reference/`](reference) |
 | 学记录方法、写作规范、推送流程 | [`guides/`](guides) |
 | 看架构决策记录 | [`decisions/`](decisions) |
@@ -36,6 +37,8 @@ docs/
 ├── fastdds/                  Fast DDS 专题
 │   ├── FASTDDS_LEARNING_MAP.md  每个 A/B/C 条目去哪读、怎么练
 │   └── FASTDDS_DOC_LINKS.md     官方文档直达清单
+├── official/                 官方文档离线快照
+│   └── fastdds/              32 页正文（Apache-2.0，附来源与抓取日期）
 ├── reference/                速查
 │   ├── GLOSSARY.md           术语表
 │   └── TROUBLESHOOTING.md    跨模块排障
