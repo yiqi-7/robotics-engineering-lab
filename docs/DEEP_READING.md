@@ -17,7 +17,8 @@ A 档主题至少要同时满足四件事：
 
 - **必读官方**：[Fast DDS Documentation](https://fast-dds.docs.eprosima.com/en/latest/)，重点看 DDS Layer、QoS、发现和数据写入路径。
 - **必读规范**：[OMG DDS 1.4 Specification](https://www.omg.org/spec/DDS/1.4/)，用于核对 QoS 请求/提供兼容性、实体状态和发现语义。
-- **深度任务**：解释 Domain/Topic/Type/QoS 为什么是匹配条件；区分“端点未匹配”和“已匹配但缓存/传输丢样本”；用发送频率与最长卡顿时间推导 history depth。
+- **逐条学习地图**：[`FASTDDS_LEARNING_MAP.md`](FASTDDS_LEARNING_MAP.md) 给出 A/B/C 每个条目的具体页面、实验和验收清单。
+- **深度任务**：解释 Domain/Topic/Type/QoS 为什么是匹配条件；区分“端点未匹配”和“已匹配但缓存/传输丢样本”；用发送频率与最长卡顿时间推导 history depth；手算 CDR 字段偏移并复现 Type 不一致的静默错位。
 - [回到教程 01](tutorials/01-fastdds.md)
 
 ## 阶段 02：Fast DDS 工程进阶

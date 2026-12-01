@@ -27,6 +27,7 @@
 - [`docs/TUTORIAL_INDEX.md`](docs/TUTORIAL_INDEX.md)：教程总入口，按路线图 01–12 阶段顺序阅读，一阶段一教程
 - [`docs/TUTORIAL_TEMPLATE.md`](docs/TUTORIAL_TEMPLATE.md)：所有教程使用的工程化写作骨架
 - [`docs/DEEP_READING.md`](docs/DEEP_READING.md)：A档主题的权威资料、经典书籍和深度自检任务
+- [`docs/FASTDDS_LEARNING_MAP.md`](docs/FASTDDS_LEARNING_MAP.md)：Fast DDS 各 A/B/C 条目去哪读、怎么练、留什么证据
 - [`docs/EXERCISES.md`](docs/EXERCISES.md)：按 01–12 阶段整理的练习与实验索引
 - [`docs/ROADMAP.md`](docs/ROADMAP.md)：A/B/C 分层路线、阶段目标和验收标准
 - [`docs/WEEKLY_PLAN.md`](docs/WEEKLY_PLAN.md)：18 周执行计划，SLAM 为必学重点
@@ -57,7 +58,7 @@ cmake --build build -j
 ./build/fastdds_pubsub_demo
 ```
 
-当前仓库中的 `fastdds_pubsub_demo` 是不依赖 Fast DDS SDK 的消息模型练习，用于先掌握发布订阅、序列号、丢包与 QoS 思维。安装 Fast DDS 后，再按 `docs/SETUP.md` 和对应阶段文档替换为真实 DDS 实验。
+当前仓库中的 `fastdds_pubsub_demo` 是不依赖 Fast DDS SDK 的消息模型练习，用于先掌握发布订阅、序列号、丢包与 QoS 思维。`cdr_idl_demo` 实现真实的 CDR 字节编码规则，可用来验证字段偏移并复现"类型不一致导致静默错位"。安装 Fast DDS 后，再按 `docs/SETUP.md` 和对应阶段文档替换为真实 DDS 实验。
 
 ## GitHub 建议
 

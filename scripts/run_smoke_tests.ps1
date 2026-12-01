@@ -8,6 +8,7 @@ if ($LASTEXITCODE -ne 0) { throw "cmake build failed" }
 
 $targets = @(
   '.\build\Debug\fastdds_pubsub_demo.exe',
+  '.\build\Debug\cdr_idl_demo.exe',
   '.\build\Debug\astar_grid_demo.exe',
   '.\build\Debug\pid_demo.exe',
   '.\build\Debug\icp_1d_demo.exe'

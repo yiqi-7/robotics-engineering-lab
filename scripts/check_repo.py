@@ -18,6 +18,9 @@ TEXT_CHECKS = [
     ("docs/TUTORIAL_INDEX.md", "一阶段一教程"),
     ("docs/TUTORIAL_INDEX.md", "11-project.md"),
     ("docs/LEARNING_METHOD.md", "输入、状态、输出"),
+    ("docs/FASTDDS_LEARNING_MAP.md", "去哪读"),
+    ("docs/FASTDDS_LEARNING_MAP.md", "怎么练"),
+    ("docs/FASTDDS_LEARNING_MAP.md", "停在哪"),
 ]
 
 TUTORIALS = [
