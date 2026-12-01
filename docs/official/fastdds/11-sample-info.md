@@ -3,29 +3,30 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
-When a sample is retrieved from the [DataReader](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/dataReader.html#dds-layer-subscriber-datareader), in addition to the sample data, a [`SampleInfo`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfoE) instance is returned. This object contains additional information that complements the returned data value and helps on its interpretation. For example, if the [valid_data](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-validdata) value is `false`, the DataReader is not informing the application about a new value in the data instance, but a change on its status, and the returned data value must be discarded.
+When a sample is retrieved from the [DataReader](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/dataReader.html#dds-layer-subscriber-datareader), in addition to the sample data, a [`SampleInfo`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfoE) instance is returned. This object contains additional information that complements the returned data value and helps on its interpretation. For example, if the [valid_data](#dds-layer-subscriber-sampleinfo-validdata) value is `false`, the DataReader is not informing the application about a new value in the data instance, but a change on its status, and the returned data value must be discarded.
 
-Please, refer to the section [Accessing received data](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/readingData.html#dds-layer-subscriber-accessreceived) for more information regarding how received data can be accessed on the DataReader.
+Please, refer to the section [Accessing received data](10-reading-data.md) for more information regarding how received data can be accessed on the DataReader.
 
 The following sections describe the data members of [`SampleInfo`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfoE) and the meaning of each one in relation to the returned sample data.
 
-- [sample_state](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-samplestate)
-- [view_state](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-viewstate)
-- [instance_state](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-instancestate)
-- [disposed_generation_count](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-disposedgenerationcount)
-- [no_writers_generation_count](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-nowritersgenerationcount)
-- [sample_rank](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-samplerank)
-- [generation_rank](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-generationrank)
-- [absolute_generation_rank](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-absolutegenerationrank)
-- [source_timestamp](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-sourcetimestamp)
-- [instance_handle](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-instancehandle)
-- [publication_handle](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-publicationhandle)
-- [valid_data](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-validdata)
-- [sample_identity](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-sampleidentity)
-- [related_sample_identity](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-relatedsampleidentity)
+- [sample_state](#dds-layer-subscriber-sampleinfo-samplestate)
+- [view_state](#dds-layer-subscriber-sampleinfo-viewstate)
+- [instance_state](#dds-layer-subscriber-sampleinfo-instancestate)
+- [disposed_generation_count](#dds-layer-subscriber-sampleinfo-disposedgenerationcount)
+- [no_writers_generation_count](#dds-layer-subscriber-sampleinfo-nowritersgenerationcount)
+- [sample_rank](#dds-layer-subscriber-sampleinfo-samplerank)
+- [generation_rank](#dds-layer-subscriber-sampleinfo-generationrank)
+- [absolute_generation_rank](#dds-layer-subscriber-sampleinfo-absolutegenerationrank)
+- [source_timestamp](#dds-layer-subscriber-sampleinfo-sourcetimestamp)
+- [instance_handle](#dds-layer-subscriber-sampleinfo-instancehandle)
+- [publication_handle](#dds-layer-subscriber-sampleinfo-publicationhandle)
+- [valid_data](#dds-layer-subscriber-sampleinfo-validdata)
+- [sample_identity](#dds-layer-subscriber-sampleinfo-sampleidentity)
+- [related_sample_identity](#dds-layer-subscriber-sampleinfo-relatedsampleidentity)
 
 ## 3.4.7.1. sample_state
 
@@ -99,8 +100,8 @@ Currently the `absolute_generation_rank` is not implemented, and its value is al
 
 ## 3.4.7.13. sample_identity
 
-[`sample_identity`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfo15sample_identityE) is an extension for requester-replier configuration. It contains the DataWriter and the sequence number of the current message, and it is used by the replier to fill the [related_sample_identity](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-relatedsampleidentity) when it sends the reply.
+[`sample_identity`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfo15sample_identityE) is an extension for requester-replier configuration. It contains the DataWriter and the sequence number of the current message, and it is used by the replier to fill the [related_sample_identity](#dds-layer-subscriber-sampleinfo-relatedsampleidentity) when it sends the reply.
 
 ## 3.4.7.14. related_sample_identity
 
-[`related_sample_identity`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfo23related_sample_identityE) is an extension for requester-replier configuration. On reply messages, it contains the [sample_identity](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo-sampleidentity) of the related request message. It is used by the requester to be able to link each reply to the appropriate request.
+[`related_sample_identity`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/sampleinfo.html#_CPPv4N8eprosima7fastdds3dds10SampleInfo23related_sample_identityE) is an extension for requester-replier configuration. On reply messages, it contains the [sample_identity](#dds-layer-subscriber-sampleinfo-sampleidentity) of the related request message. It is used by the requester to be able to link each reply to the appropriate request.

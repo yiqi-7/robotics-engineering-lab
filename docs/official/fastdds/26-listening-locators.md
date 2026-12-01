@@ -3,10 +3,11 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/listening_locators.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
-Listening [Locators](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport_api.html#transport-transportapi-locator) are used to receive incoming traffic on the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant). These Locators can be classified according to the communication type and to the nature of the data.
+Listening [Locators](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport_api.html#transport-transportapi-locator) are used to receive incoming traffic on the [DomainParticipant](01-domain-participant.md). These Locators can be classified according to the communication type and to the nature of the data.
 
 According to the communication type we have:
 
@@ -16,13 +17,13 @@ According to the communication type we have:
 According to the nature of the data we have:
 
 - **Metatraffic locators**: Used to receive metatraffic information, usually used by built-in endpoints to perform discovery.
-- **User locators**: Used by the endpoints created by the user to receive user [Topic](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/topic/topic.html#dds-layer-topic-topic) data changes.
+- **User locators**: Used by the endpoints created by the user to receive user [Topic](02-topic.md) data changes.
 
-Applications can [provide their own Listening Locators](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/listening_locators.html#listening-locators-adding), or use the [Default Listening Locators](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/listening_locators.html#listening-locators-default) provided by *eProsima Fast DDS*.
+Applications can [provide their own Listening Locators](#listening-locators-adding), or use the [Default Listening Locators](#listening-locators-default) provided by *eProsima Fast DDS*.
 
 ## 6.9.1. Adding Listening Locators
 
-Users can add custom Listening Locators to the DomainParticipant using the [DomainParticipantQos](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipantqos). Depending on the field where the Locator is added, it will be treated as a *multicast*, *unicast*, *user* or *metatraffic* Locator.
+Users can add custom Listening Locators to the DomainParticipant using the [DomainParticipantQos](01-domain-participant.md). Depending on the field where the Locator is added, it will be treated as a *multicast*, *unicast*, *user* or *metatraffic* Locator.
 
 Note
 
@@ -30,7 +31,7 @@ Both UDP and TCP unicast Locators support to have a null address. In that case, 
 
 Note
 
-Both UDP and TCP Locators support to have a zero port. In that case, *Fast DDS* automatically calculates and uses well-known ports for that type of traffic. See [Well Known Ports](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/listening_locators.html#listening-locators-defaultports) for details about the well-known ports.
+Both UDP and TCP Locators support to have a zero port. In that case, *Fast DDS* automatically calculates and uses well-known ports for that type of traffic. See [Well Known Ports](#listening-locators-defaultports) for details about the well-known ports.
 
 Warning
 
@@ -202,15 +203,15 @@ XML
 
 ## 6.9.2. Default Listening Locators
 
-If the application does not define any Listening Locators, *eProsima Fast DDS* automatically enables a set of listening UDPv4 locators by default. This allows out-of-the-box communication in most cases, without the need of further configuring the [Transport Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html#comm-transports-configuration).
+If the application does not define any Listening Locators, *eProsima Fast DDS* automatically enables a set of listening UDPv4 locators by default. This allows out-of-the-box communication in most cases, without the need of further configuring the [Transport Layer](29-transport.md).
 
 - If the application does not define any *metatraffic* Locator (neither *unicast* nor *multicast*), *Fast DDS* enables one *multicast* Locator that will be used during [Discovery](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery.html#discovery), and one *unicast* Locator that will be used for peer-to-peer communication with already discovered DomainParticipants.
-- If the application does not define any *user-traffic* Locator (neither *unicast* nor *multicast*), *Fast DDS* enables one *unicast* Locator that will be used for peer-to-peer communication of [Topic](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/topic/topic.html#dds-layer-topic-topic) data.
+- If the application does not define any *user-traffic* Locator (neither *unicast* nor *multicast*), *Fast DDS* enables one *unicast* Locator that will be used for peer-to-peer communication of [Topic](02-topic.md) data.
 - If the application does not define any **participantId**, *Fast DDS* will use the value given by the [DomainParticipantFactory](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipantFactory/domainParticipantFactory.html#dds-layer-domainparticipantfactory), which will try always to provide the lowest available value per DomainParticipantFactory (per process).
 
 For example, it is possible to prevent *multicast* traffic adding a single *metatraffic unicast* Locator as described in [Disabling all Multicast Traffic](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/disabling_multicast.html#transport-disablemulticast).
 
-Default Listening Locators always use [Well Known Ports](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/listening_locators.html#listening-locators-defaultports).
+Default Listening Locators always use [Well Known Ports](#listening-locators-defaultports).
 
 ## 6.9.3. Well Known Ports
 
@@ -226,7 +227,7 @@ Well-known ports are calculated using the following predefined rules:
 | User unicast | `PB` + `DG` * *domainId* + `offsetd3` + `PG` * *participantId* |
 | Discovery Server (Easy Mode) | `PB` + `DG` * *domainId* + `offsetd4` |
 
-The values used in these rules are explained on the following table. The default values can be modified using the [`port`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/wireprotocolconfigqos.html#_CPPv4N8eprosima7fastdds3dds21WireProtocolConfigQos4portE) member of the [WireProtocolConfigQos](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/eprosimaExtensions.html#wireprotocolconfigqos) on the [DomainParticipantQos](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipantqos).
+The values used in these rules are explained on the following table. The default values can be modified using the [`port`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/wireprotocolconfigqos.html#_CPPv4N8eprosima7fastdds3dds21WireProtocolConfigQos4portE) member of the [WireProtocolConfigQos](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/eprosimaExtensions.html#wireprotocolconfigqos) on the [DomainParticipantQos](01-domain-participant.md).
 
 Note
 

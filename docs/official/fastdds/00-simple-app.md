@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/getting_started/simple_app/simple_app.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -149,7 +150,7 @@ This must have generated the following files:
 - HelloWorldPubSubTypes.hpp: Header file for HelloWorldPubSubTypes.cxx.
 - HelloWorldCdrAux.ipp: Serialization and Deserialization code for the HelloWorld type.
 - HelloWorldCdrAux.hpp: Header file for HelloWorldCdrAux.ipp.
-- HelloWorldTypeObjectSupport.cxx: [TypeObject representation](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xtypes/discovery_matching.html#xtypes-discovery-matching) registration code.
+- HelloWorldTypeObjectSupport.cxx: [TypeObject representation](17-xtypes-discovery.md) registration code.
 - HelloWorldTypeObjectSupport.hpp: Header file for HelloWorldTypeObjectSupport.cxx.
 
 ## 1.3.7. Write the Fast DDS publisher

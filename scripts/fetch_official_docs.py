@@ -67,6 +67,59 @@ PAGES: list[tuple[str, str, str]] = [
 SKIP_TAGS = {"script", "style", "nav", "svg", "form", "button", "input", "footer"}
 SKIP_CLASSES = {"headerlink", "sidebar-toggle", "overlay", "related-pages", "prev-next-area"}
 
+URL_TO_SLUG = {f"{BASE}/{rel}": slug for slug, _title, rel in PAGES}
+IMG_DIR = OUT_DIR / "assets"
+
+# 当前正在处理的页面，供链接/图片解析使用
+_page_url = ""
+_slug = ""
+_img_cache: dict[str, str] = {}
+
+
+def abs_url(href: str, page_url: str) -> str:
+    """把链接解析成离线可用的形式。
+
+    - 指向本次已镜像页面的链接 -> 站内相对 .md，保证离线可跳转；
+    - 同页锚点 -> 保留 #anchor；
+    - 其余（未镜像的 API 参考等）-> 保持绝对 URL。
+    """
+    if not href:
+        return ""
+    if href.startswith("mailto:"):
+        return href
+    if href.startswith("#"):
+        return href
+    full = urllib.parse.urljoin(page_url, href)
+    base, sep, anchor = full.partition("#")
+    target_slug = URL_TO_SLUG.get(base)
+    if target_slug:
+        if target_slug == _slug:
+            return f"#{anchor}" if sep else "#"
+        return f"{target_slug}.md"
+    return full
+
+
+def image_url(src: str, page_url: str) -> str:
+    """下载图片到本地 assets 目录，返回相对路径；失败则回退为绝对 URL。"""
+    full = urllib.parse.urljoin(page_url, src)
+    if not full.startswith(("http://", "https://")):
+        return full
+    cached = _img_cache.get(full)
+    if cached:
+        return cached
+    name = Path(urllib.parse.urlparse(full).path).name or "image.bin"
+    target = IMG_DIR / f"{_slug}-{name}"
+    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        ["curl.exe", "-sSL", "--max-time", "60", "-A", UA, "-o", str(target), full],
+        capture_output=True,
+    )
+    if result.returncode != 0 or not target.exists() or target.stat().st_size == 0:
+        return full
+    rel = f"assets/{target.name}"
+    _img_cache[full] = rel
+    return rel
+
 
 def fetch(url: str, attempts: int = 3) -> str:
     last = ""
@@ -90,14 +143,6 @@ def should_skip(tag: Tag) -> bool:
     return bool(classes & SKIP_CLASSES)
 
 
-def abs_url(href: str, page_url: str) -> str:
-    if not href:
-        return ""
-    if href.startswith(("http://", "https://", "mailto:")):
-        return href
-    return urllib.parse.urljoin(page_url, href)
-
-
 def inline(node: Tag | NavigableString, page_url: str) -> str:
     if isinstance(node, NavigableString):
         return str(node).replace("\n", " ")
@@ -115,8 +160,11 @@ def inline(node: Tag | NavigableString, page_url: str) -> str:
     if name == "code":
         return f"`{node.get_text()}`"
     if name == "img":
-        src = abs_url(node.get("src", ""), page_url)
-        return f"![{node.get('alt', '')}]({src})" if src else ""
+        src = image_url(node.get("src", ""), page_url)
+        alt = node.get("alt", "") or ""
+        if "/" in alt or "\\" in alt:
+            alt = Path(alt).name
+        return f"![{alt}]({src})" if src else ""
     return "".join(inline(c, page_url) for c in node.children)
 
 
@@ -207,7 +255,9 @@ def block(tag: Tag, page_url: str, depth: int = 0) -> list[str]:
     return out
 
 
-def convert(html: str, page_url: str) -> tuple[str, str]:
+def convert(html: str, page_url: str, slug: str) -> tuple[str, str]:
+    global _page_url, _slug
+    _page_url, _slug = page_url, slug
     soup = BeautifulSoup(html, "html.parser")
     title_tag = soup.find("h1")
     title = clean(title_tag.get_text()) if title_tag else ""
@@ -247,7 +297,7 @@ def main() -> int:
         url = f"{BASE}/{rel}"
         try:
             html = fetch(url)
-            page_title, body = convert(html, url)
+            page_title, body = convert(html, url, slug)
         except Exception as exc:  # noqa: BLE001
             failed.append(f"{slug}: {exc}")
             print(f"FAIL {slug}: {exc}", file=sys.stderr)
@@ -257,7 +307,9 @@ def main() -> int:
             f"> 来源：{url}\n"
             f"> 抓取日期：{today}\n"
             f"> 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。"
-            f"本文件是离线快照，仅供本地阅读，以官网为准。\n\n---\n\n"
+            f"本文件是离线快照，仅供本地阅读，以官网为准。\n"
+            f"> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；"
+            f"指向未镜像页面的链接仍为官网地址。\n\n---\n\n"
         )
         (OUT_DIR / f"{slug}.md").write_text(header + body, encoding="utf-8")
         ok += 1
@@ -280,6 +332,7 @@ def write_index(today: str) -> None:
         f"> 抓取日期：{today}　来源：<https://fast-dds.docs.eprosima.com/en/latest/>\n>\n"
         "> 内容版权归 eProsima / Fast DDS 文档项目所有，Apache-2.0 许可。\n"
         "> 这里是正文快照，**不是**完整站点；导航、搜索和版本切换请回官网。\n"
+        "> 已镜像页面之间的链接、以及文中图片，都已本地化，可离线跳转和查看。\n"
         "> 重新生成：`python scripts/fetch_official_docs.py`\n\n"
         "| 本地文件 | 主题 | 官方原文 |\n|---|---|---|\n" + "\n".join(rows) + "\n"
     )

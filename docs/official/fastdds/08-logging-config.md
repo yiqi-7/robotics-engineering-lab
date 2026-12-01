@@ -3,10 +3,11 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
-The logging module offers a variety of configuration options. The different components of a log entry (see [Log Entry Specification](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_spec.html#dds-layer-log-logging-spec)) can be configured as explained in [Log Entry](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-config-entry). Furthermore, the logging module allows for registering several log consumer, allowing applications to direct the logging output to different destinations (see [Register Consumers](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-register-consumers)). In addition, some of the logging features can be configured using *eProsima Fast DDS* XML configuration files (see [XML Configuration](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-xml)).
+The logging module offers a variety of configuration options. The different components of a log entry (see [Log Entry Specification](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_spec.html#dds-layer-log-logging-spec)) can be configured as explained in [Log Entry](#dds-layer-log-config-entry). Furthermore, the logging module allows for registering several log consumer, allowing applications to direct the logging output to different destinations (see [Register Consumers](#dds-layer-log-register-consumers)). In addition, some of the logging features can be configured using *eProsima Fast DDS* XML configuration files (see [XML Configuration](#dds-layer-log-xml)).
 
 ## 9.5.1. Log Entry
 
@@ -14,12 +15,12 @@ All the different components of a log entry are summarized in the following tabl
 
 | Component | Optional | Default |
 |---|---|---|
-| [Timestamp](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-timestamp) | NO | ENABLED |
-| [Category](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-category) | NO | ENABLED |
-| [Verbosity Level](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-verbosity-level) | NO | ENABLED |
-| [Message](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-message) | NO | ENABLED |
-| [File Context](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-file-context) | YES | DISABLED |
-| [Function Name](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-function-name) | YES | ENABLED |
+| [Timestamp](#dds-layer-log-timestamp) | NO | ENABLED |
+| [Category](#dds-layer-log-category) | NO | ENABLED |
+| [Verbosity Level](#dds-layer-log-verbosity-level) | NO | ENABLED |
+| [Message](#dds-layer-log-message) | NO | ENABLED |
+| [File Context](#dds-layer-log-file-context) | YES | DISABLED |
+| [Function Name](#dds-layer-log-function-name) | YES | ENABLED |
 
 ### 9.5.1.1. Timestamp
 
@@ -99,7 +100,7 @@ Log::ClearConsumers();
 
 Note
 
-Registering and configuring consumers can also be done using *Fast DDS* XML configuration files. Please refer to [XML Configuration](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-xml) for details.
+Registering and configuring consumers can also be done using *Fast DDS* XML configuration files. Please refer to [XML Configuration](#dds-layer-log-xml) for details.
 
 Warning
 
@@ -113,9 +114,9 @@ Warning
 
 Resetting the module’s configuration entails:
 
-- Setting [Verbosity Level](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-verbosity-level) to [`Log::Kind::Error`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/log/log_class.html#_CPPv4N8eprosima7fastdds3dds3Log4Kind5ErrorE).
-- Disabling [File Context](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-file-context) component.
-- Enabling [Function Name](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_configuration.html#dds-layer-log-function-name) component.
+- Setting [Verbosity Level](#dds-layer-log-verbosity-level) to [`Log::Kind::Error`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/log/log_class.html#_CPPv4N8eprosima7fastdds3dds3Log4Kind5ErrorE).
+- Disabling [File Context](#dds-layer-log-file-context) component.
+- Enabling [Function Name](#dds-layer-log-function-name) component.
 - Clear all [Filters](https://fast-dds.docs.eprosima.com/en/latest/fastdds/logging/logging_filtering.html#dds-layer-log-filter).
 - Clear all consumers and reset the default consumer according to CMake option `LOG_CONSUMER_DEFAULT`.
 

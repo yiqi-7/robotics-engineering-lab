@@ -3,12 +3,13 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/typeconsistencyenforcementqospolicy.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
 **class TypeConsistencyEnforcementQosPolicy : public eprosima::fastdds::dds::Parameter_t, public eprosima::fastdds::dds::[QosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/qospolicy.html#_CPPv4N8eprosima7fastdds3dds9QosPolicyE)**
 
-The [TypeConsistencyEnforcementQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/typeconsistencyenforcementqospolicy.html#classeprosima_1_1fastdds_1_1dds_1_1TypeConsistencyEnforcementQosPolicy) defines the rules for determining whether the type used to publish a given data stream is consistent with that used to subscribe to it. It applies to DataReaders.
+The [TypeConsistencyEnforcementQosPolicy](#classeprosima_1_1fastdds_1_1dds_1_1TypeConsistencyEnforcementQosPolicy) defines the rules for determining whether the type used to publish a given data stream is consistent with that used to subscribe to it. It applies to DataReaders.
 
 Note
 

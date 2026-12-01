@@ -3,10 +3,11 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/publishingData.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
-The user informs of a change in the value of a data instance with the [`write()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/publisher/datawriter.html#_CPPv4N8eprosima7fastdds3dds10DataWriter5writeEPCKv) member function on the [DataWriter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/dataWriter.html#dds-layer-publisher-datawriter). This change will then be communicated to every [DataReader](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/dataReader.html#dds-layer-subscriber-datareader) matched with the DataWriter. As a side effect, this operation asserts liveliness on the DataWriter itself, the [Publisher](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/publisher/publisher.html#dds-layer-publisher-publisher) and the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant).
+The user informs of a change in the value of a data instance with the [`write()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/publisher/datawriter.html#_CPPv4N8eprosima7fastdds3dds10DataWriter5writeEPCKv) member function on the [DataWriter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/dataWriter.html#dds-layer-publisher-datawriter). This change will then be communicated to every [DataReader](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/dataReader.html#dds-layer-subscriber-datareader) matched with the DataWriter. As a side effect, this operation asserts liveliness on the DataWriter itself, the [Publisher](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/publisher/publisher.html#dds-layer-publisher-publisher) and the [DomainParticipant](01-domain-participant.md).
 
 The function takes two arguments:
 
@@ -110,7 +111,7 @@ By implementing the [`IContentFilter`](https://fast-dds.docs.eprosima.com/en/lat
 
 Warning
 
-Prefiltering is currently incompatible with [DataSharingQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/eprosimaExtensions.html#datasharingqospolicy). Hence, ensure that the [`kind()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/datasharingqospolicy.html#_CPPv4NK8eprosima7fastdds3dds20DataSharingQosPolicy4kindEv) is set to `OFF` or if `AUTO` is used, [constraints](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/datasharing.html#datasharing-delivery-constraints) are not met.
+Prefiltering is currently incompatible with [DataSharingQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/eprosimaExtensions.html#datasharingqospolicy). Hence, ensure that the [`kind()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/datasharingqospolicy.html#_CPPv4NK8eprosima7fastdds3dds20DataSharingQosPolicy4kindEv) is set to `OFF` or if `AUTO` is used, [constraints](20-data-sharing.md) are not met.
 
 Next is an example of how to use the prefiltering mechanism:
 

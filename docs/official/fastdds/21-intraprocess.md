@@ -3,12 +3,13 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/intraprocess.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
 eProsima Fast DDS allows to speed up communications between entities within the same process by avoiding any of the overhead involved in the transport layer. Instead, the [Publisher](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/publisher/publisher.html#dds-layer-publisher-publisher) directly calls the reception functions of the [Subscriber](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/subscriber/subscriber.html#dds-layer-subscriber-subscriber). This not only avoids the copy or send operations of the transport, but also ensures the message is received by the Subscriber, avoiding the acknowledgement mechanism.
 
-This feature is enabled by default, and can be configured using [XML profiles](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/xml_configuration.html#xml-profiles) (see [Intra-process delivery profiles](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/library_settings.html#intra-process-delivery-xml-profile)). Currently the following options are available:
+This feature is enabled by default, and can be configured using [XML profiles](22-xml-profiles.md) (see [Intra-process delivery profiles](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/library_settings.html#intra-process-delivery-xml-profile)). Currently the following options are available:
 
 - **INTRAPROCESS_OFF**: The feature is disabled.
 - **INTRAPROCESS_USER_DATA_ONLY**: Discovery metadata keeps using ordinary transport.
@@ -20,7 +21,7 @@ This feature is enabled by default, and can be configured using [XML profiles](h
 
 ## 6.6.1. GUID Prefix considerations for intra-process delivery
 
-Fast DDS utilizes the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant)’s [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) to identify peers running in the same process. Two participants with identical 8 first bytes on the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) are considered to be running in the same process, and therefore intra-process delivery is used. [`is_on_same_process_as()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/Guid/GUID_t.html#_CPPv4NK8eprosima7fastdds4rtps6GUID_t21is_on_same_process_asERK6GUID_t) API is provided to check this condition. This mechanism works out-of-the-box when letting Fast DDS set the GUID prefixes for the created DomainParticipants. However, special consideration is required when setting the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) manually, either programmatically or when using XML.
+Fast DDS utilizes the [DomainParticipant](01-domain-participant.md)’s [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) to identify peers running in the same process. Two participants with identical 8 first bytes on the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) are considered to be running in the same process, and therefore intra-process delivery is used. [`is_on_same_process_as()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/Guid/GUID_t.html#_CPPv4NK8eprosima7fastdds4rtps6GUID_t21is_on_same_process_asERK6GUID_t) API is provided to check this condition. This mechanism works out-of-the-box when letting Fast DDS set the GUID prefixes for the created DomainParticipants. However, special consideration is required when setting the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) manually, either programmatically or when using XML.
 
 Important
 

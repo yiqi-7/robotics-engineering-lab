@@ -3,17 +3,18 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/xml_configuration.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
 *eProsima Fast DDS* allows for loading XML configuration files, each one containing one or more XML profiles. In addition to the API functions for loading user XML files, *Fast DDS* tries to locate and load several XML files upon initialization. *Fast DDS* offers the following options:
 
 - Load an XML file named *DEFAULT_FASTDDS_PROFILES.xml* located in the current execution path.
-- Load an XML file which location is defined using the environment variable `FASTDDS_DEFAULT_PROFILES_FILE` (see [FASTDDS_DEFAULT_PROFILES_FILE](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-fastdds-default-profiles-file)).
-- Load the configuration parameters directly from the classes’ definitions without looking for the *DEFAULT_FASTDDS_PROFILES.xml* in the working directory (see [SKIP_DEFAULT_XML](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-skip-default-xml)).
+- Load an XML file which location is defined using the environment variable `FASTDDS_DEFAULT_PROFILES_FILE` (see [FASTDDS_DEFAULT_PROFILES_FILE](13-env-vars.md)).
+- Load the configuration parameters directly from the classes’ definitions without looking for the *DEFAULT_FASTDDS_PROFILES.xml* in the working directory (see [SKIP_DEFAULT_XML](13-env-vars.md)).
 - Load directly the XML as a string data buffer.
 
-An XML profile is defined by a unique name that is used to reference the XML profile during the creation of an [Entity](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/entity/entity.html#dds-layer-core-entity), the [Transport](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html#comm-transports-configuration) configuration, or the [DynamicTypes](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/typeSupport/typeSupport.html#dds-layer-topic-dynamic-data-types) definition.
+An XML profile is defined by a unique name that is used to reference the XML profile during the creation of an [Entity](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/entity/entity.html#dds-layer-core-entity), the [Transport](29-transport.md) configuration, or the [DynamicTypes](03-typesupport.md) definition.
 
 Both options can be complemented, i.e. it is possible to load multiple XML files but these must not have XML profiles with the same name. This section explains how to configure DDS entities using XML profiles. This includes the description of all the configuration values available for each of the XML profiles, as well as how to create complete XML files.
 
@@ -105,4 +106,4 @@ Both options can be complemented, i.e. it is possible to load multiple XML files
 
 [10.11.11. Flow Controller Descriptors](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/common.html#flow-controller-descriptors)
 
-- [10.12. Example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/example.html)
+- [10.12. Example](23-xml-example.md)

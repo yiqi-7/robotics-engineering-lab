@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -10,9 +11,9 @@
 
 | Name | Description |
 |---|---|
-| [STATIC EDP](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#static-edp) | It activates the STATIC discovery protocol. |
-| [STATIC EDP XML Configuration Specification](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#static-xml) | Specifies an XML content with a description of the remote DataWriters and DataReaders. |
-| [Initial Announcements](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/simple.html#initial-announcements) | It defines the behavior of the DomainParticipant initial announcements (PDP phase). |
+| [STATIC EDP](#static-edp) | It activates the STATIC discovery protocol. |
+| [STATIC EDP XML Configuration Specification](#static-xml) | Specifies an XML content with a description of the remote DataWriters and DataReaders. |
+| [Initial Announcements](06-simple-discovery.md) | It defines the behavior of the DomainParticipant initial announcements (PDP phase). |
 
 ## 5.3.3.1. STATIC EDP
 
@@ -45,9 +46,9 @@ Currently two different formats of exchanging information in the Participant Dis
 
 ## 5.3.3.2. STATIC EDP XML Configuration Specification
 
-Since activating STATIC EDP suppresses all EDP meta traffic, the information about the remote entities (DataWriters and DataReaders) must be statically specified, which is done using dedicated XML files. A [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) may load several of such configuration files so that the information about different entities can be contained in one file, or split into different files to keep it more organized. *Fast DDS* provides a [Static Discovery example](https://github.com/eProsima/Fast-DDS/blob/3.6.x/examples/cpp/dds/StaticHelloWorldExample) that implements this EDP discovery protocol.
+Since activating STATIC EDP suppresses all EDP meta traffic, the information about the remote entities (DataWriters and DataReaders) must be statically specified, which is done using dedicated XML files. A [DomainParticipant](01-domain-participant.md) may load several of such configuration files so that the information about different entities can be contained in one file, or split into different files to keep it more organized. *Fast DDS* provides a [Static Discovery example](https://github.com/eProsima/Fast-DDS/blob/3.6.x/examples/cpp/dds/StaticHelloWorldExample) that implements this EDP discovery protocol.
 
-The following table describes all the possible elements of a STATIC EDP XML configuration file. A full example of such file can be found in [STATIC EDP XML Example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#static-xml-example).
+The following table describes all the possible elements of a STATIC EDP XML configuration file. A full example of such file can be found in [STATIC EDP XML Example](#static-xml-example).
 
 | Name | Description | Values | Default |
 |---|---|---|---|
@@ -58,12 +59,12 @@ The following table describes all the possible elements of a STATIC EDP XML conf
 | `<topicDataType>` | Mandatory. The data type of the topic. | `string_255` |  |
 | `<topicKind>` | The kind of topic. | `NO_KEY` `WITH_KEY` | `NO_KEY` |
 | `<partitionQos>` | The name of a partition of the remote peer. Repeat to configure several partitions. | `string` |  |
-| `<unicastLocator>` | Unicast locator of the DomainParticipant. See [Locators definition](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#staticlocators). |  |  |
-| `<multicastLocator>` | Multicast locator of the DomainParticipant. See [Locators definition](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#staticlocators). |  |  |
-| `<reliabilityQos>` | See the [ReliabilityQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/standardQosPolicies.html#reliabilityqospolicy) section. | [`BEST_EFFORT_RELIABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/reliabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds24ReliabilityQosPolicyKind27BEST_EFFORT_RELIABILITY_QOSE) [`RELIABLE_RELIABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/reliabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds24ReliabilityQosPolicyKind24RELIABLE_RELIABILITY_QOSE) | [`BEST_EFFORT_RELIABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/reliabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds24ReliabilityQosPolicyKind27BEST_EFFORT_RELIABILITY_QOSE) |
-| `<durabilityQos>` | See the [DurabilityQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/standardQosPolicies.html#durabilityqospolicy) section. | [`VOLATILE_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind23VOLATILE_DURABILITY_QOSE) [`TRANSIENT_LOCAL_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind30TRANSIENT_LOCAL_DURABILITY_QOSE) [`TRANSIENT_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind24TRANSIENT_DURABILITY_QOSE) | [`VOLATILE_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind23VOLATILE_DURABILITY_QOSE) |
-| `<ownershipQos>` | See [Ownership QoS](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#ownershipqos). |  |  |
-| `<livelinessQos>` | Defines the liveliness of the remote peer. See [Liveliness QoS](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/static.html#livelinessqos). |  |  |
+| `<unicastLocator>` | Unicast locator of the DomainParticipant. See [Locators definition](#staticlocators). |  |  |
+| `<multicastLocator>` | Multicast locator of the DomainParticipant. See [Locators definition](#staticlocators). |  |  |
+| `<reliabilityQos>` | See the [ReliabilityQosPolicy](04-qos-policies.md) section. | [`BEST_EFFORT_RELIABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/reliabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds24ReliabilityQosPolicyKind27BEST_EFFORT_RELIABILITY_QOSE) [`RELIABLE_RELIABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/reliabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds24ReliabilityQosPolicyKind24RELIABLE_RELIABILITY_QOSE) | [`BEST_EFFORT_RELIABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/reliabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds24ReliabilityQosPolicyKind27BEST_EFFORT_RELIABILITY_QOSE) |
+| `<durabilityQos>` | See the [DurabilityQosPolicy](04-qos-policies.md) section. | [`VOLATILE_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind23VOLATILE_DURABILITY_QOSE) [`TRANSIENT_LOCAL_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind30TRANSIENT_LOCAL_DURABILITY_QOSE) [`TRANSIENT_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind24TRANSIENT_DURABILITY_QOSE) | [`VOLATILE_DURABILITY_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/durabilityqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23DurabilityQosPolicyKind23VOLATILE_DURABILITY_QOSE) |
+| `<ownershipQos>` | See [Ownership QoS](#ownershipqos). |  |  |
+| `<livelinessQos>` | Defines the liveliness of the remote peer. See [Liveliness QoS](#livelinessqos). |  |  |
 | `<disablePositiveAcks>` | See [DisablePositiveACKsQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/eprosimaExtensions.html#disablepositiveacksqospolicy). | See [DisablePositiveAcks](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/common.html#xml-disablepositiveacks) |  |
 
 ### 5.3.3.2.1. Locators definition
@@ -82,7 +83,7 @@ The ownership of the topic can be configured using `<ownershipQos>` tag. It take
 
 ### 5.3.3.2.3. Liveliness QoS
 
-The [LivelinessQosPolicy](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/standardQosPolicies.html#livelinessqospolicy) of the remote peer is configured using `<livelinessQos>` tag. It takes no value, and the configuration is done using tag elements:
+The [LivelinessQosPolicy](04-qos-policies.md) of the remote peer is configured using `<livelinessQos>` tag. It takes no value, and the configuration is done using tag elements:
 
 - `kind`: can be any of [`AUTOMATIC_LIVELINESS_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/livelinessqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23LivelinessQosPolicyKind24AUTOMATIC_LIVELINESS_QOSE), [`MANUAL_BY_PARTICIPANT_LIVELINESS_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/livelinessqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23LivelinessQosPolicyKind36MANUAL_BY_PARTICIPANT_LIVELINESS_QOSE) or [`MANUAL_BY_TOPIC_LIVELINESS_QOS`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/core/policy/livelinessqospolicykind.html#_CPPv4N8eprosima7fastdds3dds23LivelinessQosPolicyKind30MANUAL_BY_TOPIC_LIVELINESS_QOSE). This element is mandatory withing the tag.
 - `leaseDuration_ms`: an optional `uint32` specifying the lease duration for the remote peer. The special value `INF` can be used to indicate infinite lease duration. If not specified, default value is `INF`

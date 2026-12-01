@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/datasharing.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -10,13 +11,13 @@
 
 Note
 
-Fast DDS utilizes the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant)’s [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) to identify peers running in the same host. Two participants with identical 4 first bytes on the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) are considered to be running in the same host. [`is_on_same_host_as()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/Guid/GUID_t.html#_CPPv4NK8eprosima7fastdds4rtps6GUID_t18is_on_same_host_asERK6GUID_t) API is provided to check this condition. Please, take also into account the caveats included in [GUID Prefix considerations for intra-process delivery](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/intraprocess.html#intraprocess-delivery-guids).
+Fast DDS utilizes the [DomainParticipant](01-domain-participant.md)’s [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) to identify peers running in the same host. Two participants with identical 4 first bytes on the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) are considered to be running in the same host. [`is_on_same_host_as()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/Guid/GUID_t.html#_CPPv4NK8eprosima7fastdds4rtps6GUID_t18is_on_same_host_asERK6GUID_t) API is provided to check this condition. Please, take also into account the caveats included in [GUID Prefix considerations for intra-process delivery](21-intraprocess.md).
 
 Use of Data-sharing delivery does not prevent data copies between the application and the DataReader and DataWriter. These can be avoided in some cases using [Zero-Copy communication](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/zero_copy/zero_copy.html#use-case-zero-copy).
 
 Note
 
-Although Data-sharing delivery uses shared memory, it differs from [Shared Memory Transport](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/shared_memory/shared_memory.html#transport-sharedmemory-sharedmemory) in that Shared Memory is a full-compliant transport. That means that with Shared Memory Transport the data being transmitted must be copied from the DataWriter history to the transport and from the transport to the DataReader. With Data-sharing these copies can be avoided.
+Although Data-sharing delivery uses shared memory, it differs from [Shared Memory Transport](19-shared-memory.md) in that Shared Memory is a full-compliant transport. That means that with Shared Memory Transport the data being transmitted must be copied from the DataWriter history to the transport and from the transport to the DataReader. With Data-sharing these copies can be avoided.
 
 ## 6.5.1. Overview
 
@@ -29,8 +30,8 @@ The DataReader will have access to the same shared memory mapped file, and will 
 This feature is available only if the following requirements are met:
 
 - The [DataWriter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/dataWriter.html#dds-layer-publisher-datawriter) and [DataReader](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/dataReader.html#dds-layer-subscriber-datareader) have access to the same shared memory.
-- The [Topic](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/topic.html#dds-layer-topic) has a bounded [TopicDataType](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/typeSupport/typeSupport.html#dds-layer-definition-data-types), i.e., its [`is_bounded()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/topic/topicdatatype.html#_CPPv4NK8eprosima7fastdds3dds13TopicDataType10is_boundedEv) member function returns true.
-- The Topic [is not keyed](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/typeSupport/typeSupport.html#dds-layer-topic-keyed-data-types).
+- The [Topic](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/topic/topic.html#dds-layer-topic) has a bounded [TopicDataType](03-typesupport.md), i.e., its [`is_bounded()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/topic/topicdatatype.html#_CPPv4NK8eprosima7fastdds3dds13TopicDataType10is_boundedEv) member function returns true.
+- The Topic [is not keyed](03-typesupport.md).
 - The DataWriter is configured with [`PREALLOCATED_MEMORY_MODE`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/resources/MemoryManagementPolicy.html#_CPPv4N8eprosima7fastdds4rtps22MemoryManagementPolicy24PREALLOCATED_MEMORY_MODEE) or [`PREALLOCATED_WITH_REALLOC_MEMORY_MODE`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/resources/MemoryManagementPolicy.html#_CPPv4N8eprosima7fastdds4rtps22MemoryManagementPolicy37PREALLOCATED_WITH_REALLOC_MEMORY_MODEE).
 - No [security](https://fast-dds.docs.eprosima.com/en/latest/fastdds/security/security.html#security) plugins are used.
 
@@ -91,7 +92,7 @@ Configuring a user-defined directory may be useful in some scenarios:
 
 ## 6.5.4. DataReader and DataWriter history coupling
 
-With traditional [Transport Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html#comm-transports-configuration) delivery, the DataReader and DataWriter keep separate and independent histories, each one with their own copy of the sample. Once the sample is sent through the transport and received by the DataReader, the DataWriter is free to remove the sample from its history without affecting the DataReader.
+With traditional [Transport Layer](29-transport.md) delivery, the DataReader and DataWriter keep separate and independent histories, each one with their own copy of the sample. Once the sample is sent through the transport and received by the DataReader, the DataWriter is free to remove the sample from its history without affecting the DataReader.
 
 With data-sharing delivery, the DataReader directly accesses the data instance created by the DataWriter. This means that the samples in both the history of the DataReader and the DataWriter refer to the same object in the shared memory. Therefore, there is a strong coupling in the behavior of the DataReader and DataWriter histories.
 

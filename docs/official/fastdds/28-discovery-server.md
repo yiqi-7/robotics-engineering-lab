@@ -3,12 +3,13 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
-This mechanism is based on a client-server discovery paradigm, i.e. the metatraffic (message exchange among [DomainParticipants](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) to identify each other) is managed by one or several server DomainParticipants (left figure), as opposed to simple discovery (right figure), where metatraffic is exchanged using a message broadcast mechanism like an IP multicast protocol.
+This mechanism is based on a client-server discovery paradigm, i.e. the metatraffic (message exchange among [DomainParticipants](01-domain-participant.md) to identify each other) is managed by one or several server DomainParticipants (left figure), as opposed to simple discovery (right figure), where metatraffic is exchanged using a message broadcast mechanism like an IP multicast protocol.
 
-![../../_images/discovery-server.svg](https://fast-dds.docs.eprosima.com/en/latest/_images/discovery-server.svg)
+![discovery-server.svg](assets/28-discovery-server-discovery-server.svg)
 
 Comparison of Discovery Server and Simple discovery mechanisms
 
@@ -25,16 +26,16 @@ The client-server mechanism described in this page is available in the open-sour
 | Discovery traffic received by each *client* | Grows with the total number of endpoints in the network | Grows with the endpoints that the *client* actually matches |
 | Discovery traffic optimizations | Baseline discovery data exchange | Additional optimizations of the discovery data exchange by the *server* |
 | Scalability of the internal matching routines | Baseline implementation | The *server* matching routines are optimized to keep the discovery time and the *server* CPU load low as the number of endpoints grows |
-| [Server send rate limiter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html#ds-send-period) | Not available | Batches the accumulated discovery changes |
+| [Server send rate limiter](#ds-send-period) | Not available | Batches the accumulated discovery changes |
 | Difference between a [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) and a [`SUPER_CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol12SUPER_CLIENTE) | None in practice, as every *client* already receives everything the *server* knows | A [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) receives filtered discovery information, while a [`SUPER_CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol12SUPER_CLIENTE) receives all of it |
-| [Secure discovery](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html#ds-security) | Not available | Yes |
+| [Secure discovery](#ds-security) | Not available | Yes |
 
 The rest of this page describes the behavior that is common to both versions. The sections and items that are exclusive to *Fast DDS Pro* are marked with the Pro badge.
 
 ## 5.3.4.2. Why use a Discovery Server
 
 - **It does not depend on multicast.** Each *client* only needs to reach the address of its *server*, which makes the mechanism suitable for networks where multicast is unreliable or disabled, such as WiFi, cloud deployments, or container networks.
-- **It relies on a central known point for discovery.** With [Simple Discovery](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/simple.html#simple-disc-settings) every DomainParticipant announces itself to, and waits for a response from, every other DomainParticipant, so the metatraffic is spread over every link of the network. With a Discovery Server, each DomainParticipant exchanges discovery information only with its *server*. This is convenient in distributed deployments running over unstable or bandwidth-limited links, such as WiFi networks, where the repeated announcements to every peer are expensive and prone to loss. Centralizing discovery does not mean introducing a single point of failure: several *servers* can be deployed and *clients* can connect to all of them at the same time, so discovery keeps working if one of them goes down (see [Redundancy example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/wifi/discovery_server_use_case.html#discovery-server-redundancy-scenario-setup)).
+- **It relies on a central known point for discovery.** With [Simple Discovery](06-simple-discovery.md) every DomainParticipant announces itself to, and waits for a response from, every other DomainParticipant, so the metatraffic is spread over every link of the network. With a Discovery Server, each DomainParticipant exchanges discovery information only with its *server*. This is convenient in distributed deployments running over unstable or bandwidth-limited links, such as WiFi networks, where the repeated announcements to every peer are expensive and prone to loss. Centralizing discovery does not mean introducing a single point of failure: several *servers* can be deployed and *clients* can connect to all of them at the same time, so discovery keeps working if one of them goes down (see [Redundancy example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/wifi/discovery_server_use_case.html#discovery-server-redundancy-scenario-setup)).
 - **It works over WAN and TCP.** As the *server* is reached through explicit locators, the discovery phase can be routed over TCP or across networks (see [TCP Communication with Discovery Server](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/tcp/tcp_with_discovery_server.html#use-case-tcp-discovery-server)).
 - **It gives control over who discovers whom.** Only the DomainParticipants connected to the same *server* network discover each other, which can be used to isolate parts of the system (see [UDPv4 partitioning using servers](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/wifi/discovery_server_use_case.html#discovery-server-partitioning-setup)).
 
@@ -42,7 +43,7 @@ The rest of this page describes the behavior that is common to both versions. Th
 
 **No.** The *server* only mediates the discovery phase. Once two endpoints have discovered each other, they exchange user data directly between them, exactly as they would with any other discovery mechanism.
 
-![../../_images/ds_discovery_vs_user_data.svg](https://fast-dds.docs.eprosima.com/en/latest/_images/ds_discovery_vs_user_data.svg)
+![ds_discovery_vs_user_data.svg](assets/28-discovery-server-ds_discovery_vs_user_data.svg)
 
 The *server* participates in the discovery phase only; user data always flows peer-to-peer
 
@@ -56,17 +57,17 @@ The fastest way to try the mechanism out is the [fastdds discovery](https://fast
 fastdds discovery -l 127.0.0.1 -p 11811
 ```
 
-Then run the applications that must discover each other, setting the [ROS_DISCOVERY_SERVER](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-ros-discovery-server) environment variable to the *server* locator. Any DomainParticipant created with the default [`SIMPLE`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SIMPLEE) discovery protocol is automatically turned into a [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) of that *server*:
+Then run the applications that must discover each other, setting the [ROS_DISCOVERY_SERVER](13-env-vars.md) environment variable to the *server* locator. Any DomainParticipant created with the default [`SIMPLE`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SIMPLEE) discovery protocol is automatically turned into a [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) of that *server*:
 
 ```
 export ROS_DISCOVERY_SERVER=127.0.0.1:11811
 ```
 
-That is all that is needed for a local setup. The rest of this page explains how to configure the same behavior permanently, either programmatically or through [XML profiles](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/xml_configuration.html#xml-profiles), and how to tune it.
+That is all that is needed for a local setup. The rest of this page explains how to configure the same behavior permanently, either programmatically or through [XML profiles](22-xml-profiles.md), and how to tune it.
 
 Note
 
-[DDS Domain](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domain.html#dds-layer-domain) concept does not apply when enabling the default Discovery Server mechanism, but it applies when using [ROS2_EASY_MODE](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-easy-mode).
+[DDS Domain](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domain.html#dds-layer-domain) concept does not apply when enabling the default Discovery Server mechanism, but it applies when using [ROS2_EASY_MODE](13-env-vars.md).
 
 ## 5.3.4.5. Choosing a deployment
 
@@ -79,7 +80,7 @@ The Discovery Server supports several topologies. The following table summarizes
 | Backup server | The *server* must recover the network graph after an unexpected shutdown, without waiting for the *clients* to announce themselves again. | [Persistency example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/wifi/discovery_server_use_case.html#discovery-server-persistency-scenario-setup) |
 | Partitioned network | Only certain groups of DomainParticipants should discover each other. | [Partitioning example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/wifi/discovery_server_use_case.html#discovery-server-partitioning-setup) |
 | TCP / WAN | Discovery must cross network boundaries, or the deployment cannot use UDP. | [TCP with Discovery Server](https://fast-dds.docs.eprosima.com/en/latest/fastdds/use_cases/tcp/tcp_with_discovery_server.html#use-case-tcp-discovery-server) |
-| ROS 2 | The nodes are ROS 2 nodes, either configured manually or through `ROS2_EASY_MODE`. | [ROS 2 tutorial](https://fast-dds.docs.eprosima.com/en/latest/fastdds/ros2/discovery_server/ros2_discovery_server.html#ros2-discovery-server), [ROS2_EASY_MODE](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-easy-mode) |
+| ROS 2 | The nodes are ROS 2 nodes, either configured manually or through `ROS2_EASY_MODE`. | [ROS 2 tutorial](https://fast-dds.docs.eprosima.com/en/latest/fastdds/ros2/discovery_server/ros2_discovery_server.html#ros2-discovery-server), [ROS2_EASY_MODE](13-env-vars.md) |
 
 ## 5.3.4.6. Key concepts
 
@@ -253,11 +254,11 @@ XML
 
 Note
 
-Additionally, a logical port can be specified in the locator. If this parameters is left empty, Fast DDS will automatically assign a logical port equal to the physical port whenever it is needed. This behavior is coherent with the logic implemented in the [ROS_DISCOVERY_SERVER](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-ros-discovery-server) environment variable and the [Fast DDS CLI](https://fast-dds.docs.eprosima.com/en/latest/fastddscli/cli/cli.html#cli-discovery) tool.
+Additionally, a logical port can be specified in the locator. If this parameters is left empty, Fast DDS will automatically assign a logical port equal to the physical port whenever it is needed. This behavior is coherent with the logic implemented in the [ROS_DISCOVERY_SERVER](13-env-vars.md) environment variable and the [Fast DDS CLI](https://fast-dds.docs.eprosima.com/en/latest/fastddscli/cli/cli.html#cli-discovery) tool.
 
 ## 5.3.4.9. Fine tuning discovery server handshake
 
-As explained [above](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html#ds-key-concepts) the *clients* send discovery messages to the *servers* at regular intervals (ping period) until they receive as many message reception acknowledgement as remote locators (server addresses) were specified. Mind that this period also applies for those *servers* which connect to other *servers*. The default value for this period is 450 ms, but it can be configured to a different value.
+As explained [above](#ds-key-concepts) the *clients* send discovery messages to the *servers* at regular intervals (ping period) until they receive as many message reception acknowledgement as remote locators (server addresses) were specified. Mind that this period also applies for those *servers* which connect to other *servers*. The default value for this period is 450 ms, but it can be configured to a different value.
 
 C++
 
@@ -346,7 +347,7 @@ XML
 
 Important
 
-When selecting a GUID prefix for the *server*, it is important to take into account that Fast DDS also uses this parameter to identify participants in the same host or process and translate locators to localhost or enable intra-process communications. It is recommended to let Fast DDS to automatically generate the GUID prefix to guarantee the correct behavior of these features. Setting two DomainParticipant GUID prefixes as intra-process compatible will result in no communication if the DomainParticipants run in separate processes. For more information, please refer to [GUID Prefix considerations for intra-process delivery](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/intraprocess.html#intraprocess-delivery-guids).
+When selecting a GUID prefix for the *server*, it is important to take into account that Fast DDS also uses this parameter to identify participants in the same host or process and translate locators to localhost or enable intra-process communications. It is recommended to let Fast DDS to automatically generate the GUID prefix to guarantee the correct behavior of these features. Setting two DomainParticipant GUID prefixes as intra-process compatible will result in no communication if the DomainParticipants run in separate processes. For more information, please refer to [GUID Prefix considerations for intra-process delivery](21-intraprocess.md).
 
 Warning
 
@@ -362,7 +363,7 @@ The updated list of remote *servers* will modify the ping routine of a *client* 
 
 Note
 
-The remote server list can also be modified using the `ROS_DISCOVERY_SERVER` environment variable. Please refer to [FASTDDS_ENVIRONMENT_FILE](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-fastdds-environment-file) for more information.
+The remote server list can also be modified using the `ROS_DISCOVERY_SERVER` environment variable. Please refer to [FASTDDS_ENVIRONMENT_FILE](13-env-vars.md) for more information.
 
 Warning
 
@@ -392,7 +393,7 @@ if (RETCODE_OK != client_or_server->set_qos(client_or_server_qos))
 
 ## 5.3.4.13. Configure Discovery Server locators using names
 
-All the examples provided in [Discovery Server](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html#discovery-server) use IPv4 addresses to specify the servers’ listening locators. However, *Fast DDS* also allows to [specify locator addresses using names](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport_api.html#transport-transportapi-iplocator).
+All the examples provided in [Discovery Server](#discovery-server) use IPv4 addresses to specify the servers’ listening locators. However, *Fast DDS* also allows to [specify locator addresses using names](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport_api.html#transport-transportapi-iplocator).
 
 ## 5.3.4.14. Full example
 
@@ -550,13 +551,13 @@ Configuring [Security](https://fast-dds.docs.eprosima.com/en/latest/fastdds/secu
 
 It is important to note that for enabling a secure discovery when using Discovery Server, *Fast DDS* must be compiled with security support (see [CMake options](https://fast-dds.docs.eprosima.com/en/latest/installation/configuration/cmake_options.html#cmake-options)), and the [Domain Governance Document](https://fast-dds.docs.eprosima.com/en/latest/fastdds/security/access_control_plugin/access_control_plugin.html#domain-governance-doc) must explicitly encrypt the discovery.
 
-As in SDP, when using this feature, the Domain Governance Document of all *clients* and *servers* connecting to a *server* must match that of the *server*, which implies that all [DomainParticipants](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) belonging to the same Discovery Server network must configure the discovery protection in the same manner.
+As in SDP, when using this feature, the Domain Governance Document of all *clients* and *servers* connecting to a *server* must match that of the *server*, which implies that all [DomainParticipants](01-domain-participant.md) belonging to the same Discovery Server network must configure the discovery protection in the same manner.
 
 Although the *server* mediates the discovery process and creates connections between *clients*, the *clients* themselves still go through the PKI (Public Key Infrastructure) exchange in order to have a secure communication between them.
 
 Important
 
-In order to keep the behavior consistent with the QoS Policies, the *server* does not check the [DomainParticipant Permissions Document](https://fast-dds.docs.eprosima.com/en/latest/fastdds/security/access_control_plugin/access_control_plugin.html#domainparticipant-permissions-doc) of the [DomainParticipants](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) that it is connecting.
+In order to keep the behavior consistent with the QoS Policies, the *server* does not check the [DomainParticipant Permissions Document](https://fast-dds.docs.eprosima.com/en/latest/fastdds/security/access_control_plugin/access_control_plugin.html#domainparticipant-permissions-doc) of the [DomainParticipants](01-domain-participant.md) that it is connecting.
 
 Important
 

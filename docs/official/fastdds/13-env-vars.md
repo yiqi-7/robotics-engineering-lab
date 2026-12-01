@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -10,7 +11,7 @@ This is the list of environment variables that affect the behavior of *Fast DDS*
 
 ## 11.1. `FASTDDS_DEFAULT_PROFILES_FILE`
 
-Defines the location of the default profile configuration XML file. If this variable is set and its value corresponds with an existing file, *Fast DDS* will load its profiles. For more information about XML profiles, please refer to [XML profiles](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/xml_configuration.html#xml-profiles).
+Defines the location of the default profile configuration XML file. If this variable is set and its value corresponds with an existing file, *Fast DDS* will load its profiles. For more information about XML profiles, please refer to [XML profiles](22-xml-profiles.md).
 
 | **Linux** |
 |---|
@@ -20,7 +21,7 @@ Defines the location of the default profile configuration XML file. If this vari
 
 ## 11.2. `SKIP_DEFAULT_XML`
 
-Skips looking for a default profile configuration XML file. If this variable is set to 1, *Fast DDS* will load the configuration parameters directly from the classes’ definitions without looking for the *DEFAULT_FASTDDS_PROFILES.xml* in the working directory. For more information about XML profiles, please refer to [XML profiles](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/xml_configuration.html#xml-profiles).
+Skips looking for a default profile configuration XML file. If this variable is set to 1, *Fast DDS* will load the configuration parameters directly from the classes’ definitions without looking for the *DEFAULT_FASTDDS_PROFILES.xml* in the working directory. For more information about XML profiles, please refer to [XML profiles](22-xml-profiles.md).
 
 | **Linux** |
 |---|
@@ -30,7 +31,7 @@ Skips looking for a default profile configuration XML file. If this variable is 
 
 ## 11.3. `FASTDDS_BUILTIN_TRANSPORTS`
 
-Setting this variable allows to modify the builtin transports that are initialized during the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) creation. It is a simple way of changing the default configuration of the [Transport Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html#comm-transports-configuration) and it directly affects how DDS entities communicate between them.
+Setting this variable allows to modify the builtin transports that are initialized during the [DomainParticipant](01-domain-participant.md) creation. It is a simple way of changing the default configuration of the [Transport Layer](29-transport.md) and it directly affects how DDS entities communicate between them.
 
 All existing values, along with a brief description, are shown below:
 
@@ -95,7 +96,7 @@ Warning
 
 The environment variable is only used in the case where [discovery protocol](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/general_disc_settings.html#discovery-protocol) is set to [`SIMPLE`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SIMPLEE), [`SERVER`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SERVERE), or [`BACKUP`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6BACKUPE). In any other case, the environment variable has no effect.
 
-Setting this variable configures the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) to connect to one or more *servers* using the [Discovery Server](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html#discovery-server) discovery mechanism.
+Setting this variable configures the [DomainParticipant](01-domain-participant.md) to connect to one or more *servers* using the [Discovery Server](28-discovery-server.md) discovery mechanism.
 
 - If `ROS_DISCOVERY_SERVER` is defined, and the `DomainParticipant`’s [discovery protocol](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/general_disc_settings.html#discovery-protocol) is set to [`SIMPLE`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SIMPLEE), then Fast DDS will instead configure it as [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) of the given *server*.
 - If `ROS_DISCOVERY_SERVER` is defined, and the `DomainParticipant`’s [discovery protocol](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/general_disc_settings.html#discovery-protocol) is set to [`SERVER`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SERVERE) or [`BACKUP`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6BACKUPE), then the variable is used to add remote *servers* to the given *server*, leaving the [discovery protocol](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/general_disc_settings.html#discovery-protocol) as [`SERVER`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SERVERE) or [`BACKUP`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6BACKUPE) respectively.
@@ -130,7 +131,7 @@ IP addresses specified in `ROS_DISCOVERY_SERVER` must be either valid IPv4/IPv6 
 
 Important
 
-This environment variable can be changed at runtime adding new remote servers to a [`SERVER`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SERVERE), [`BACKUP`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6BACKUPE) or [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) (that has been initialized with this environment variable previously) if loaded from an environment file using [FASTDDS_ENVIRONMENT_FILE](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-fastdds-environment-file).
+This environment variable can be changed at runtime adding new remote servers to a [`SERVER`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6SERVERE), [`BACKUP`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6BACKUPE) or [`CLIENT`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/DiscoveryProtocol.html#_CPPv4N8eprosima7fastdds4rtps17DiscoveryProtocol6CLIENTE) (that has been initialized with this environment variable previously) if loaded from an environment file using [FASTDDS_ENVIRONMENT_FILE](#env-vars-fastdds-environment-file).
 
 ## 11.5. `ROS2_EASY_MODE`
 
@@ -146,7 +147,7 @@ The following example will configure participants as [`SUPER_CLIENT`](https://fa
 export ROS2_EASY_MODE=10.0.0.1
 ```
 
-The port of the Discovery Server is calculated using the rules explained in the [Well Known Ports](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/listening_locators.html#listening-locators-defaultports). The transports configured in this new mode include [TCP](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/tcp/tcp.html#transport-tcp-tcp) unicast for discovery and [TCP](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/tcp/tcp.html#transport-tcp-tcp) and [Shared Memory](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/shared_memory/shared_memory.html#transport-sharedmemory-sharedmemory) for user data.
+The port of the Discovery Server is calculated using the rules explained in the [Well Known Ports](26-listening-locators.md). The transports configured in this new mode include [TCP](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/tcp/tcp.html#transport-tcp-tcp) unicast for discovery and [TCP](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/tcp/tcp.html#transport-tcp-tcp) and [Shared Memory](19-shared-memory.md) for user data.
 
 A detailed tutorial can be found in the [Vucanexus Easy Mode Tutorial](https://docs.vulcanexus.org/en/latest/rst/tutorials/core/wifi/easy_mode/easy_mode.html) documentation.
 
@@ -186,7 +187,7 @@ Warning
 
 The environment variable is only used in the case where the CMake option FASTDDS_STATISTICS has been enabled. In any other case, the environment variable has no effect. Please, refer to [CMake options](https://fast-dds.docs.eprosima.com/en/latest/installation/configuration/cmake_options.html#cmake-options) for more information.
 
-Setting this variable configures the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) to enable the statistics DataWriters which topics are contained in the list set in this environment variable. The elements of the list should be separated by semicolons and match the [statistics topic name aliases](https://fast-dds.docs.eprosima.com/en/latest/fastdds/statistics/dds_layer/topic_names.html#statistics-topic-names).
+Setting this variable configures the [DomainParticipant](01-domain-participant.md) to enable the statistics DataWriters which topics are contained in the list set in this environment variable. The elements of the list should be separated by semicolons and match the [statistics topic name aliases](https://fast-dds.docs.eprosima.com/en/latest/fastdds/statistics/dds_layer/topic_names.html#statistics-topic-names).
 
 For example, to enable the statistics DataWriters that report the latency measurements, the environment variable should be set as follows:
 
@@ -217,4 +218,4 @@ The environment variables set in the environment file have precedence over the e
 
 Warning
 
-Currently only `ROS_DISCOVERY_SERVER` environment variable allows for changes at run time. (see [Modifying remote servers list at run time](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/discovery_server.html#ds-modify-server-list))
+Currently only `ROS_DISCOVERY_SERVER` environment variable allows for changes at run time. (see [Modifying remote servers list at run time](28-discovery-server.md))

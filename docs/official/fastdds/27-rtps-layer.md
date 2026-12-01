@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/rtps_layer/rtps_layer.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -12,10 +13,10 @@ The lower level RTPS Layer of *eprosima Fast DDS* serves an implementation of th
 
 Elements of this layer map one-to-one with elements from the [DDS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/dds_layer.html#dds-layer), with a few additions. This correspondence is shown in the following table:
 
-| [DDS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/dds_layer.html#dds-layer) | [RTPS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/rtps_layer/rtps_layer.html#rtps-layer) |
+| [DDS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/dds_layer.html#dds-layer) | [RTPS Layer](#rtps-layer) |
 |---|---|
 | [Domain](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domain.html#dds-layer-domain) | RTPSDomain |
-| [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant) | RTPSParticipant |
+| [DomainParticipant](01-domain-participant.md) | RTPSParticipant |
 | [DataWriter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/dataWriter.html#dds-layer-publisher-datawriter) | RTPSWriter |
 | [DataReader](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/dataReader.html#dds-layer-subscriber-datareader) | RTPSReader |
 
@@ -37,7 +38,7 @@ RTPSParticipant* participant = RTPSDomain::createParticipant(0, participant_attr
 
 ### 4.2.2. Managing the Writers and Readers
 
-As the RTPS standard specifies, [`RTPSWriters`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/writer/RTPSWriter.html#_CPPv4N8eprosima7fastdds4rtps10RTPSWriterE) and [`RTPSReaders`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/reader/RTPSReader.html#_CPPv4N8eprosima7fastdds4rtps10RTPSReaderE) are always associated with a [`History`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/history/History_class.html#_CPPv4N8eprosima7fastdds4rtps7HistoryE) element. In the [DDS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/dds_layer.html#dds-layer), its creation and management is hidden, but in the [RTPS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/rtps_layer/rtps_layer.html#rtps-layer), you have full control over its creation and configuration.
+As the RTPS standard specifies, [`RTPSWriters`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/writer/RTPSWriter.html#_CPPv4N8eprosima7fastdds4rtps10RTPSWriterE) and [`RTPSReaders`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/reader/RTPSReader.html#_CPPv4N8eprosima7fastdds4rtps10RTPSReaderE) are always associated with a [`History`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/history/History_class.html#_CPPv4N8eprosima7fastdds4rtps7HistoryE) element. In the [DDS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/dds_layer.html#dds-layer), its creation and management is hidden, but in the [RTPS Layer](#rtps-layer), you have full control over its creation and configuration.
 
 Writers are created with [`RTPSDomain::createRTPSWriter()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/RTPSDomain.html#_CPPv4N8eprosima7fastdds4rtps10RTPSDomain16createRTPSWriterEP15RTPSParticipantR16WriterAttributesP13WriterHistoryP14WriterListener) and configured with a [`WriterAttributes`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/WriterAttributes.html#_CPPv4N8eprosima7fastdds4rtps16WriterAttributesE) structure. They also need a [`WriterHistory`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/history/WriterHistory.html#_CPPv4N8eprosima7fastdds4rtps13WriterHistoryE) which is configured with a [`HistoryAttributes`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/attributes/HistoryAttributes.html#_CPPv4N8eprosima7fastdds4rtps17HistoryAttributesE) structure.
 
@@ -119,7 +120,7 @@ public:
 
 ### 4.2.4. Managing the Builtin Transports
 
-DDS uses the [Transport Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/transport.html#comm-transports-configuration) to allow communication between DDS entities. *eProsima Fast DDS* comes with five transports already implemented. However, these transports are not always exclusive between them and in some cases they can be used simultaneously.
+DDS uses the [Transport Layer](29-transport.md) to allow communication between DDS entities. *eProsima Fast DDS* comes with five transports already implemented. However, these transports are not always exclusive between them and in some cases they can be used simultaneously.
 
 You can choose what transports you want to use by disabling the use of builtin transports and manually adding them (see [TransportConfigQos](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/core/policy/eprosimaExtensions.html#transportconfigqos)) or using the default builtin transports behavior and selecting one of the configuration options listed below. Each option modifies the kind of transports that will be instantiated.
 
@@ -139,7 +140,7 @@ participant_attr.setup_transports(eprosima::fastdds::rtps::BuiltinTransports::LA
 RTPSParticipant* participant = RTPSDomain::createParticipant(0, participant_attr);
 ```
 
-The same result can also be obtained using the [`setup_transports()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/domain/domainparticipantqos.html#_CPPv4N8eprosima7fastdds3dds20DomainParticipantQos16setup_transportsEN4rtps17BuiltinTransportsERKN4rtps24BuiltinTransportsOptionsE) wrapper function of the [DomainParticipantQos](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipantqos), XML profiles (see [RTPS element type](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/domainparticipant.html#rtps)) or the `FASTDDS_BUILTIN_TRANSPORTS` environment variable (see [FASTDDS_BUILTIN_TRANSPORTS](https://fast-dds.docs.eprosima.com/en/latest/fastdds/env_vars/env_vars.html#env-vars-builtin-transports)).
+The same result can also be obtained using the [`setup_transports()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/domain/domainparticipantqos.html#_CPPv4N8eprosima7fastdds3dds20DomainParticipantQos16setup_transportsEN4rtps17BuiltinTransportsERKN4rtps24BuiltinTransportsOptionsE) wrapper function of the [DomainParticipantQos](01-domain-participant.md), XML profiles (see [RTPS element type](https://fast-dds.docs.eprosima.com/en/latest/fastdds/xml_configuration/domainparticipant.html#rtps)) or the `FASTDDS_BUILTIN_TRANSPORTS` environment variable (see [FASTDDS_BUILTIN_TRANSPORTS](13-env-vars.md)).
 
 Note
 
@@ -155,7 +156,7 @@ To obtain a better performance when working with large data messages it is extre
 
 ## 4.3. Configuring Readers and Writers
 
-One of the benefits of using the [RTPS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/rtps_layer/rtps_layer.html#rtps-layer) is that it provides new configuration possibilities while maintaining the options from the DDS layer. For example, you can set a Writer or a Reader as a Reliable or Best-Effort endpoint as previously:
+One of the benefits of using the [RTPS Layer](#rtps-layer) is that it provides new configuration possibilities while maintaining the options from the DDS layer. For example, you can set a Writer or a Reader as a Reliable or Best-Effort endpoint as previously:
 
 ```
 writer_attr.endpoint.reliabilityKind = BEST_EFFORT;
@@ -175,7 +176,7 @@ To choose your preferred option:
 writer_attr.endpoint.durabilityKind = TRANSIENT_LOCAL;
 ```
 
-Because in the [RTPS Layer](https://fast-dds.docs.eprosima.com/en/latest/fastdds/rtps_layer/rtps_layer.html#rtps-layer) you have control over the History, in TRANSIENT_LOCAL and TRANSIENT modes the Writer sends all changes you have not explicitly released from the History.
+Because in the [RTPS Layer](#rtps-layer) you have control over the History, in TRANSIENT_LOCAL and TRANSIENT modes the Writer sends all changes you have not explicitly released from the History.
 
 ## 4.4. Configuring the History
 

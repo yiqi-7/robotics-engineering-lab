@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/dataReader/readingData.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -22,7 +23,7 @@ The application can access and consume the data values received on the [DataRead
 
 When there is no data in the DataReader matching the required conditions, all the operations will return `NO_DATA` and output parameter will remain unchanged.
 
-In addition to the data values, the data access operations also provide SampleInfo instances with additional information that help interpreting the returned data values, like the originating [DataWriter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/dataWriter.html#dds-layer-publisher-datawriter) or the publication time stamp. Please, refer to the [SampleInfo](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/subscriber/sampleInfo/sampleInfo.html#dds-layer-subscriber-sampleinfo) section for an extensive description of its contents.
+In addition to the data values, the data access operations also provide SampleInfo instances with additional information that help interpreting the returned data values, like the originating [DataWriter](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/publisher/dataWriter/dataWriter.html#dds-layer-publisher-datawriter) or the publication time stamp. Please, refer to the [SampleInfo](11-sample-info.md) section for an extensive description of its contents.
 
 ## 3.4.8.1. Loaning and Returning Data and SampleInfo Sequences
 
@@ -54,7 +55,7 @@ When doing so, however, the code must return the loaned sequences back to the mi
 
 ## 3.4.8.2. Processing returned data
 
-After calling the [`DataReader::read()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/datareader.html#_CPPv4N8eprosima7fastdds3dds10DataReader4readER18LoanableCollectionR13SampleInfoSeq7int32_t15SampleStateMask13ViewStateMask17InstanceStateMask) or [`DataReader::take()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/datareader.html#_CPPv4N8eprosima7fastdds3dds10DataReader4takeER18LoanableCollectionR13SampleInfoSeq7int32_t15SampleStateMask13ViewStateMask17InstanceStateMask) operations, accessing the data on the returned sequences is quite easy. The sequences API provides a **length()** operation returning the number of elements in the collections. The application code just needs to check this value and use the **[]** operator to access the corresponding elements. Elements on the DDS data sequence should only be accessed when the corresponding element on the SampleInfo sequence indicate that valid data is present. When using Data Sharing, it is also important to check that the sample is valid (i.e, not replaced, refer to [DataReader and DataWriter history coupling](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/datasharing.html#datareader-datawriter-history-coupling) for further information in this regard).
+After calling the [`DataReader::read()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/datareader.html#_CPPv4N8eprosima7fastdds3dds10DataReader4readER18LoanableCollectionR13SampleInfoSeq7int32_t15SampleStateMask13ViewStateMask17InstanceStateMask) or [`DataReader::take()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/dds_pim/subscriber/datareader.html#_CPPv4N8eprosima7fastdds3dds10DataReader4takeER18LoanableCollectionR13SampleInfoSeq7int32_t15SampleStateMask13ViewStateMask17InstanceStateMask) operations, accessing the data on the returned sequences is quite easy. The sequences API provides a **length()** operation returning the number of elements in the collections. The application code just needs to check this value and use the **[]** operator to access the corresponding elements. Elements on the DDS data sequence should only be accessed when the corresponding element on the SampleInfo sequence indicate that valid data is present. When using Data Sharing, it is also important to check that the sample is valid (i.e, not replaced, refer to [DataReader and DataWriter history coupling](20-data-sharing.md) for further information in this regard).
 
 ```
     // Sequences are automatically initialized to be empty (maximum == 0)

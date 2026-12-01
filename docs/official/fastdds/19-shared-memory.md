@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/shared_memory/shared_memory.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -10,7 +11,7 @@ The shared memory (SHM) transport enables fast communications between entities r
 
 Note
 
-Fast DDS utilizes the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant)’s [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) to identify peers running in the same host. Two participants with identical 4 first bytes on the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) are considered to be running in the same host. [`is_on_same_host_as()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/Guid/GUID_t.html#_CPPv4NK8eprosima7fastdds4rtps6GUID_t18is_on_same_host_asERK6GUID_t) API is provided to check this condition. Please, take also into account the caveats included in [GUID Prefix considerations for intra-process delivery](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/intraprocess.html#intraprocess-delivery-guids).
+Fast DDS utilizes the [DomainParticipant](01-domain-participant.md)’s [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) to identify peers running in the same host. Two participants with identical 4 first bytes on the [`GuidPrefix_t`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/GuidPrefix_t/GuidPrefix_t.html#_CPPv4N8eprosima7fastdds4rtps12GuidPrefix_tE) are considered to be running in the same host. [`is_on_same_host_as()`](https://fast-dds.docs.eprosima.com/en/latest/fastdds/api_reference/rtps/common/Guid/GUID_t.html#_CPPv4NK8eprosima7fastdds4rtps6GUID_t18is_on_same_host_asERK6GUID_t) API is provided to check this condition. Please, take also into account the caveats included in [GUID Prefix considerations for intra-process delivery](21-intraprocess.md).
 
 SHM transport provides better performance than other network transports like UDP / TCP, even when these transports use loopback interface. This is mainly due to the following reasons:
 
@@ -20,7 +21,7 @@ SHM transport provides better performance than other network transports like UDP
 
 ## 6.4.1. Definition of Concepts
 
-This section describes basic concepts to help explain how the Shared Memory Transport works in order to deliver the data messages to the appropriate [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant). The purpose is not to be an exhaustive reference of the implementation, but to be a comprehensive explanation of each concept, so that users can configure the transport to their needs.
+This section describes basic concepts to help explain how the Shared Memory Transport works in order to deliver the data messages to the appropriate [DomainParticipant](01-domain-participant.md). The purpose is not to be an exhaustive reference of the implementation, but to be a comprehensive explanation of each concept, so that users can configure the transport to their needs.
 
 Many of the descriptions in this section will be made following the example use case depicted in the following figure, where *Participant 1* sends a data message to *Participant 2*. Please, refer to the figure when following the definitions.
 
@@ -80,7 +81,7 @@ Setting a [`segment_size()`](https://fast-dds.docs.eprosima.com/en/latest/fastdd
 
 ## 6.4.3. Enabling Shared Memory Transport
 
-*Fast DDS* enables a SHM transport by default. Nevertheless, the application can enable other SHM transports if needed. To enable a new SHM transport in a [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant), first create an instance of [SharedMemTransportDescriptor](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/shared_memory/shared_memory.html#transport-sharedmemory-transportdescriptor), and add it to the user transport list of the [DomainParticipant](https://fast-dds.docs.eprosima.com/en/latest/fastdds/dds_layer/domain/domainParticipant/domainParticipant.html#dds-layer-domainparticipant).
+*Fast DDS* enables a SHM transport by default. Nevertheless, the application can enable other SHM transports if needed. To enable a new SHM transport in a [DomainParticipant](01-domain-participant.md), first create an instance of [SharedMemTransportDescriptor](#transport-sharedmemory-transportdescriptor), and add it to the user transport list of the [DomainParticipant](01-domain-participant.md).
 
 The examples below show this procedure in both C++ code and XML file.
 
@@ -154,7 +155,7 @@ In case that several transports are enabled, the discovery traffic is always per
 
 Hint
 
-To configure discovery traffic through Shared Memory, the default builtin transports must be disabled. In that way, communication is performed completely using Shared Memory. The snippet examples below show this procedure in both C++ code and XML file. See [Delivery Mechanisms example](https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/shared_memory/shared_memory.html#transport-sharedmemory-example) for a complete example.
+To configure discovery traffic through Shared Memory, the default builtin transports must be disabled. In that way, communication is performed completely using Shared Memory. The snippet examples below show this procedure in both C++ code and XML file. See [Delivery Mechanisms example](#transport-sharedmemory-example) for a complete example.
 
 C++
 

@@ -3,6 +3,7 @@
 > 来源：https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/simple.html
 > 抓取日期：2026-12-01
 > 版权：内容版权归 eProsima / Fast DDS 文档项目所有，采用 Apache-2.0 许可。本文件是离线快照，仅供本地阅读，以官网为准。
+> 离线处理：指向本次已镜像页面的链接已改为本地文件，图片已下载到 `assets/`；指向未镜像页面的链接仍为官网地址。
 
 ---
 
@@ -13,9 +14,9 @@ The SIMPLE discovery protocol resolves the establishment of the end-to-end conne
 
 | Name | Description |
 |---|---|
-| [Initial Announcements](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/simple.html#initial-announcements) | It defines the behavior of the DomainParticipants initial announcements. |
-| [Simple EDP Attributes](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/simple.html#simple-edp-attributes) | It defines the use of the SIMPLE protocol as a discovery protocol. |
-| [Initial peers](https://fast-dds.docs.eprosima.com/en/latest/fastdds/discovery/simple.html#simple-initial-peers) | A list of DomainParticipant’s IP/port pairs to which the SPDP announcements are sent. |
+| [Initial Announcements](#initial-announcements) | It defines the behavior of the DomainParticipants initial announcements. |
+| [Simple EDP Attributes](#simple-edp-attributes) | It defines the use of the SIMPLE protocol as a discovery protocol. |
+| [Initial peers](#simple-initial-peers) | A list of DomainParticipant’s IP/port pairs to which the SPDP announcements are sent. |
 
 ## 5.3.2.1. Initial Announcements
 
